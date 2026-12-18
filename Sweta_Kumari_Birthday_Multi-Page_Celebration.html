@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="sticker">
+<title>Sweta Kumari — January 3rd Birthday Keepsake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Sticker style palette & tokens */
+  --background: #fef7ff;               /* pink-white page */
+  --surface-container-low: #ffffff;    /* white: cards and floating panels */
+  --surface-container: #f8eef8;        /* pale pink: input fills, inset wells */
+  --surface-container-high: #f2e8f2;   /* deeper pink: tracks, hover fills */
+
+  /* Ink */
+  --on-surface: #2e1a28;               /* deep plum: headlines and body */
+  --on-surface-variant: #604868;       /* dusty plum: captions, secondary text */
+
+  /* Rules */
+  --outline: #907898;                  /* mauve: input and control borders */
+  --outline-variant: #dcc8e0;          /* lilac: subtle hairlines, gridlines */
+
+  /* Accents & soft pastel containers */
+  --primary: #c2207f;                  /* hot pink: actions, links, emphasis */
+  --primary-hover: #a8186c;            /* deeper pink for hover states */
+  --on-primary: #ffffff;
+  --primary-container: #f7c5e3;        /* pastel bubblegum: badges, selected chips */
+  --on-primary-container: #2e1a28;
+  --secondary: #7c52aa;                /* grape: secondary actions, tags */
+  --secondary-hover: #653f91;
+  --on-secondary: #ffffff;
+  --secondary-container: #eadcf9;      /* pastel lavender: soft card & badge fill */
+  --tertiary: #0096cc;                 /* sky blue: highlights & fills only */
+  --sky-container: #d8f1fb;            /* pastel sky fill under plum text */
+  --butter-container: #fff0c8;         /* pastel buttercream fill under plum text */
+  --mint-container: #d9f5ea;           /* pastel mint fill under plum text */
+  --peach-container: #ffe4dc;          /* pastel peach fill under plum text */
+  --error: #c53030;
+  --on-error: #ffffff;
+
+  /* Data series & confetti palette */
+  --data-1: #c2207f;
+  --data-2: #7c52aa;
+  --data-3: #0096cc;
+  --data-4: #d96a00;
+  --data-context: #c8b8d0;
+
+  /* Fonts */
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-label: 'DM Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 1rem;
+  --rounded-lg: 2rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.18);
+  --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+  --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.18);
+  --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.28);
+  --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.18);
+  --shadow-sky-deep: 0 10px 28px rgb(0 150 204 / 0.26);
+  --pop-scale: scale(1.03);
+  --press-scale: scale(0.97);
+  --lift: translateY(-4px);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 3. Shared tokens */
+  --positive: #157a54;
+  --warning: #a85400;
+  --focus: #c2207f;
+
+  /* Type scale -- Narrative */
+  --display-size:  clamp(2.35rem, 1.4rem + 3.6vw, 4.35rem);
+  --headline-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.5rem);
+  --subhead-size:  clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+  --body-size:     clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --label-size:    clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset -- required on every artifact */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Confetti Canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* App Shell */
+.site-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-lg) var(--space-3xl);
+  display: grid;
+  gap: var(--space-xl);
+}
+.site-shell * { min-width: 0; }
+
+/* Header & Navigation */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: none;
+  border-radius: var(--rounded-full);
+  font-weight: 800;
+  font-size: var(--body-size);
+  cursor: pointer;
+  min-height: 44px;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.brand-pill:hover {
+  transform: var(--pop-scale);
+  box-shadow: var(--shadow-pink);
+}
+
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border: none;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce),
+              background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.nav-pill:hover {
+  transform: var(--pop-scale);
+  background: var(--surface-container-high);
+}
+.nav-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.nav-pill-customize {
+  background: var(--secondary-container);
+  color: var(--on-surface);
+}
+.nav-pill-customize.is-open {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Typography */
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 900;
+  font-size: var(--display-size);
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  color: var(--on-surface);
+  margin: 0;
+}
+.display-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-heading em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.card-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.kicker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+}
+
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+}
+.prose-muted {
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+}
+
+/* Badges & Tags (Pills everywhere) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.badge-lavender { background: var(--secondary-container); }
+.badge-sky { background: var(--sky-container); }
+.badge-butter { background: var(--butter-container); }
+.badge-mint { background: var(--mint-container); }
+.badge-peach { background: var(--peach-container); }
+
+.tag-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;
+  border: none;
+  border-radius: var(--rounded-full);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-bounce),
+              box-shadow var(--dur-short) var(--ease-out),
+              background-color var(--dur-short) var(--ease-out);
+}
+.btn:hover { transform: var(--pop-scale); }
+.btn:active { transform: var(--press-scale); }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-pink-deep);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  box-shadow: var(--shadow-grape);
+}
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  box-shadow: var(--shadow-grape-deep);
+}
+
+.btn-soft {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-soft:hover {
+  background: var(--surface-container-high);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--primary);
+  padding: var(--space-sm) var(--space-md);
+}
+.btn-ghost:hover {
+  background: var(--surface-container);
+}
+
+.btn-sm {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--label-size);
+  min-height: 44px;
+}
+
+/* Cards & Tinted Shadows */
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.card-sky { box-shadow: var(--shadow-sky); }
+.card-grape { box-shadow: var(--shadow-grape); }
+
+.card-interactive {
+  cursor: pointer;
+  text-align: left;
+  border: none;
+  width: 100%;
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.card-interactive:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-pink-deep);
+}
+.card-interactive.card-sky:hover { box-shadow: var(--shadow-sky-deep); }
+.card-interactive.card-grape:hover { box-shadow: var(--shadow-grape-deep); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+.card-grid > .card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+.card-grid > .card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+
+/* Asymmetric Chapter Grid on Landing */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+.chapter-card-wide { grid-column: span 3; }
+.chapter-card-narrow { grid-column: span 2; }
+
+/* Inputs & Labels */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.input-pill,
+.select-pill {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.select-pill {
+  padding-right: var(--space-xl);
+}
+.textarea-box {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 2px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.input-pill:focus,
+.select-pill:focus,
+.textarea-box:focus {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-pink);
+  outline: none;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+/* Customize Drawer */
+.customize-panel {
+  display: none;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-xl);
+  gap: var(--space-lg);
+}
+.customize-panel.is-open {
+  display: grid;
+  animation: fadePopIn var(--dur-long) var(--ease-bounce);
+}
+
+/* Page Views */
+.page-view {
+  display: none;
+  gap: var(--space-2xl);
+}
+.page-view.is-active {
+  display: grid;
+  animation: fadePopIn var(--dur-long) var(--ease-out);
+}
+
+/* Hero Panel */
+.hero-panel {
+  position: relative;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-2xl) var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-text-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+/* Countdown Panel */
+.countdown-panel {
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  box-shadow: var(--shadow-grape);
+}
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.countdown-unit {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  box-shadow: var(--shadow-pink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.countdown-unit:nth-child(2) { box-shadow: var(--shadow-sky); }
+.countdown-unit:nth-child(3) { box-shadow: var(--shadow-grape); }
+.countdown-unit:nth-child(4) { box-shadow: var(--shadow-pink); }
+
+.countdown-num {
+  font-weight: 900;
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  line-height: 1;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.countdown-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+
+/* Page Intro Banner */
+.page-banner {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sky);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-lg);
+}
+.page-banner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  max-width: 65ch;
+}
+
+/* Filter Pill Strip */
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-bounce),
+              background-color var(--dur-short) var(--ease-out),
+              border-color var(--dur-short) var(--ease-out);
+}
+.filter-chip:hover {
+  transform: var(--pop-scale);
+  background: var(--surface-container);
+}
+.filter-chip.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  color: var(--on-primary-container);
+}
+
+/* Inside Jokes Flip/Reveal Cards */
+.joke-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-grape);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+}
+.joke-card.is-revealed {
+  background: var(--butter-container);
+  box-shadow: var(--shadow-pink);
+}
+.joke-punchline {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  color: var(--on-surface);
+  display: none;
+}
+.joke-card.is-revealed .joke-punchline {
+  display: block;
+  animation: fadePopIn var(--dur-short) var(--ease-bounce);
+}
+
+/* Photo Album Cards */
+.photo-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--rounded);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  text-align: center;
+  gap: var(--space-sm);
+}
+.photo-frame.tint-rose { background: var(--primary-container); }
+.photo-frame.tint-lavender { background: var(--secondary-container); }
+.photo-frame.tint-sky { background: var(--sky-container); }
+.photo-frame.tint-butter { background: var(--butter-container); }
+
+.photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo-slot-pill {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  font-size: var(--label-size);
+  font-weight: 700;
+  box-shadow: var(--shadow-pink);
+  z-index: 1;
+}
+
+/* Open-When Envelopes */
+.envelope-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.envelope-card.is-unsealed {
+  background: var(--secondary-container);
+}
+.envelope-body {
+  display: none;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.envelope-card.is-unsealed .envelope-body {
+  display: block;
+  animation: fadePopIn var(--dur-short) var(--ease-out);
+}
+
+/* World Events & Stats */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.stat-tile {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-pink);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.stat-tile:nth-child(2) { box-shadow: var(--shadow-sky); }
+.stat-tile:nth-child(3) { box-shadow: var(--shadow-grape); }
+.stat-tile:nth-child(4) { box-shadow: var(--shadow-pink); }
+
+.stat-value {
+  font-weight: 900;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
+  line-height: 1.1;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lollipop Timeline Bar (Style Treatment 5) */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow-sky);
+  padding: var(--space-lg);
+}
+.timeline-year-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-radius: var(--rounded-full);
+  padding: var(--space-xs) var(--space-md);
+  font-weight: 800;
+  font-size: var(--body-size);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Celebration Cake & Balloons */
+.celebration-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+.cake-svg-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.candle-btn {
+  cursor: pointer;
+}
+.candle-flame {
+  transform-origin: center bottom;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+.candle-flame.is-out {
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.balloon-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.balloon-btn {
+  background: var(--surface-container);
+  border: none;
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 136px;
+  cursor: pointer;
+  color: var(--on-surface);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-align: center;
+  transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+}
+.balloon-btn:hover { transform: var(--lift); }
+.balloon-btn.is-popped {
+  background: var(--mint-container);
+  box-shadow: var(--shadow-sky);
+}
+
+/* Bottom Page Stepper */
+.page-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+}
+
+/* Inline Status Message */
+.status-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--mint-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 700;
+}
+.status-toast.is-error {
+  background: var(--peach-container);
+  color: var(--error);
+}
+
+/* Utility Flex Row */
+.cluster-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.cluster-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Subtle Progress Bar (Treatment 5) */
+.progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  transition: width var(--dur-long) var(--ease-bounce);
+}
+
+@keyframes fadePopIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .hero-panel {
+    grid-template-columns: 1fr;
+    padding: var(--space-xl) var(--space-lg);
+  }
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chapter-card-wide,
+  .chapter-card-narrow {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-shell {
+    padding: var(--space-sm) var(--space-md) var(--space-2xl);
+    gap: var(--space-lg);
+  }
+  .site-header {
+    padding: var(--space-md);
+  }
+  .chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .timeline-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:  0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior:     auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<div class="site-shell">
+  <!-- Static Pill Header Navigation -->
+  <header class="site-header">
+    <button type="button" class="brand-pill" onclick="navigateTo('home')">
+      <i data-lucide="sparkles" aria-hidden="true"></i>
+      <span id="header-brand-name">Sweta Kumari · Jan 3</span>
+    </button>
+
+    <nav class="nav-pills" aria-label="Birthday celebration pages">
+      <button type="button" class="nav-pill is-active" data-nav="home" onclick="navigateTo('home')">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-pill" data-nav="memories" onclick="navigateTo('memories')">
+        <i data-lucide="heart-handshake" aria-hidden="true"></i>
+        <span>1. Memories</span>
+      </button>
+      <button type="button" class="nav-pill" data-nav="photos" onclick="navigateTo('photos')">
+        <i data-lucide="camera" aria-hidden="true"></i>
+        <span>2. Photos</span>
+      </button>
+      <button type="button" class="nav-pill" data-nav="messages" onclick="navigateTo('messages')">
+        <i data-lucide="mail-open" aria-hidden="true"></i>
+        <span>3. Messages</span>
+      </button>
+      <button type="button" class="nav-pill" data-nav="world-events" onclick="navigateTo('world-events')">
+        <i data-lucide="globe-2" aria-hidden="true"></i>
+        <span>4. World Events</span>
+      </button>
+      <button type="button" class="nav-pill" data-nav="wishes" onclick="navigateTo('wishes')">
+        <i data-lucide="cake" aria-hidden="true"></i>
+        <span>5. Wishes &amp; Surprise</span>
+      </button>
+      <button type="button" id="btn-toggle-customize" class="nav-pill nav-pill-customize" onclick="toggleCustomizePanel()" aria-expanded="false">
+        <i data-lucide="sliders-horizontal" aria-hidden="true"></i>
+        <span>Customize</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Inline Personalization & GitHub Pages Quick-Edit Panel -->
+  <section id="customize-panel" class="customize-panel" aria-label="Personalize and GitHub Pages guide">
+    <div class="cluster-row">
+      <div>
+        <span class="badge badge-lavender">GitHub Pages &amp; Live Customizer</span>
+        <h2 class="section-heading" style="margin-top: var(--space-sm);">Customize <em>Sweta’s</em> Keepsake</h2>
+        <p class="prose-muted">Update her birth year, name spelling, subtitle, or surprise gift below. Your live edits persist automatically, or export a ready-to-paste config snippet for your GitHub repository.</p>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="toggleCustomizePanel()">
+        <i data-lucide="x" aria-hidden="true"></i>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div class="form-row">
+      <div class="field-group">
+        <label class="field-label" for="custom-name-input">Birthday Person Name</label>
+        <input id="custom-name-input" class="input-pill" type="text" value="Sweta Kumari" oninput="updateCustomProfile()">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="custom-birth-year">Birth Year (Editable Placeholder)</label>
+        <input id="custom-birth-year" class="input-pill" type="number" min="1950" max="2020" value="2000" oninput="updateBirthYearFromInput(this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="custom-voucher-input">Surprise Voucher Reward</label>
+        <input id="custom-voucher-input" class="input-pill" type="text" value="One Unforgettable Birthday Dinner &amp; Dessert Treat on Us" oninput="updateCustomProfile()">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="custom-subtitle-input">Landing Hero Subtitle</label>
+      <textarea id="custom-subtitle-input" class="textarea-box" oninput="updateCustomProfile()">A pastel digital scrapbook built to celebrate January 3rd—packed with favorite memories, inside jokes, personal photo slots, heartfelt letters, and a birthday surprise.</textarea>
+    </div>
+
+    <div class="cluster-row">
+      <div class="cluster-start">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportConfigSnippet()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Export GitHub Config (.txt)</span>
+        </button>
+        <button type="button" id="btn-reset-all" class="btn btn-soft btn-sm" onclick="resetAllEdits(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset All Edits</span>
+        </button>
+      </div>
+      <span id="customize-status" class="status-toast" role="status" aria-live="polite">All changes saved automatically</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LANDING PAGE: HOME & LIVE COUNTDOWN
+       ========================================================= -->
+  <main id="page-home" class="page-view is-active">
+    <section class="hero-panel">
+      <div class="hero-text-col">
+        <span class="badge">
+          <i data-lucide="calendar-heart" aria-hidden="true"></i>
+          <span>Birthday Edition · January 3</span>
+        </span>
+        <h1 class="display-title" id="hero-headline">Happy Birthday, <em>Sweta</em> Kumari</h1>
+        <p class="prose" id="hero-subtitle-display">A pastel digital scrapbook built to celebrate January 3rd—packed with favorite memories, inside jokes, personal photo slots, heartfelt letters, and a birthday surprise.</p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" onclick="launchConfettiCelebration()">
+            <i data-lucide="party-popper" aria-hidden="true"></i>
+            <span>Launch Confetti</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="navigateTo('wishes')">
+            <i data-lucide="gift" aria-hidden="true"></i>
+            <span>Open Birthday Surprise</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="navigateTo('memories')">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+            <span>Start Tour</span>
+          </button>
+        </div>
+
+        <div class="cluster-start" style="margin-top: var(--space-xs);">
+          <span class="badge badge-butter" id="cheer-counter-badge">Celebration Pops: 0</span>
+          <button type="button" id="btn-preview-bday" class="btn btn-ghost btn-sm" onclick="toggleBirthdayDayPreview()">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span>Preview Jan 3rd Birthday Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="countdown-panel" aria-label="Live countdown to January 3rd">
+        <div class="cluster-row">
+          <span class="kicker-label">Live Countdown</span>
+          <span class="badge badge-sky" id="countdown-target-pill">Jan 3, 2027</span>
+        </div>
+
+        <div id="countdown-live-view" class="countdown-grid">
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Days</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Hours</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-mins">00</span>
+            <span class="countdown-label">Mins</span>
+          </div>
+          <div class="countdown-unit">
+            <span class="countdown-num" id="cd-secs">00</span>
+            <span class="countdown-label">Secs</span>
+          </div>
+        </div>
+
+        <div id="countdown-today-banner" style="display: none; background: var(--primary-container); border-radius: var(--rounded); padding: var(--space-lg); text-align: center;">
+          <p class="card-title" style="margin-bottom: var(--space-xs);">Today Is January 3rd!</p>
+          <p class="prose-muted" style="margin: 0 auto;">Happy Birthday, Sweta Kumari! Time for confetti, cake, and reading every note made for you.</p>
+        </div>
+
+        <div>
+          <div class="cluster-row" style="margin-bottom: var(--space-xs);">
+            <span class="kicker-label">Countdown Progress to Jan 3</span>
+            <span class="kicker-label" id="cd-progress-label">95%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="cd-progress-fill" style="width: 95%;"></div>
+          </div>
+        </div>
+
+        <p class="prose-muted" id="countdown-caption" style="margin: 0; font-size: var(--label-size);">Counting down in your local time to the next January 3rd celebration.</p>
+      </aside>
+    </section>
+
+    <!-- 5 Distinct Pages Directory -->
+    <section aria-labelledby="directory-heading" style="display: grid; gap: var(--space-lg);">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">5 Interactive Chapters</span>
+          <h2 id="directory-heading" class="section-heading">Open Any <em>Page</em> of the Celebration</h2>
+        </div>
+        <span class="badge badge-mint">Easy to Edit for GitHub Pages</span>
+      </div>
+
+      <div class="chapter-grid">
+        <button type="button" class="card card-interactive chapter-card-wide" onclick="navigateTo('memories')">
+          <div class="cluster-row">
+            <span class="badge">Page 01</span>
+            <span class="tag-outline" id="home-count-memories">Memories &amp; Jokes</span>
+          </div>
+          <h3 class="card-title">Memories &amp; Inside Jokes</h3>
+          <p class="prose-muted" style="margin: 0;">Relive favorite adventures, late-night talks, and flip-to-reveal inside jokes with editable memory cards.</p>
+          <span class="btn btn-ghost btn-sm" style="align-self: flex-start; padding-left: 0;">
+            <span>Open Memories Page</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" class="card card-interactive card-sky chapter-card-wide" onclick="navigateTo('photos')">
+          <div class="cluster-row">
+            <span class="badge badge-sky">Page 02</span>
+            <span class="tag-outline" id="home-count-photos">6 Photo Slots</span>
+          </div>
+          <h3 class="card-title">Photos — Memory Album</h3>
+          <p class="prose-muted" style="margin: 0;">Polaroid-style pastel slots ready for your real snapshots, live photo previews, and customizable captions.</p>
+          <span class="btn btn-ghost btn-sm" style="align-self: flex-start; padding-left: 0;">
+            <span>Open Photo Album</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" class="card card-interactive card-grape chapter-card-narrow" onclick="navigateTo('messages')">
+          <div class="cluster-row">
+            <span class="badge badge-lavender">Page 03</span>
+            <span class="tag-outline" id="home-count-messages">Letters</span>
+          </div>
+          <h3 class="card-title">Messages for Ourselves</h3>
+          <p class="prose-muted" style="margin: 0;">Heartfelt personal letters, friendship promises, and interactive "Open When…" sealed notes.</p>
+          <span class="btn btn-ghost btn-sm" style="align-self: flex-start; padding-left: 0;">
+            <span>Read Letters</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" class="card card-interactive chapter-card-narrow" onclick="navigateTo('world-events')">
+          <div class="cluster-row">
+            <span class="badge badge-butter">Page 04</span>
+            <span class="tag-outline" id="home-birthyear-pill">Year: 2000</span>
+          </div>
+          <h3 class="card-title">World Events When You Were Born</h3>
+          <p class="prose-muted" style="margin: 0;">Notable milestones on January 3rd and around her birth year—with a live editable birth year selector.</p>
+          <span class="btn btn-ghost btn-sm" style="align-self: flex-start; padding-left: 0;">
+            <span>Explore History</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </button>
+
+        <button type="button" class="card card-interactive card-sky chapter-card-narrow" onclick="navigateTo('wishes')">
+          <div class="cluster-row">
+            <span class="badge badge-mint">Page 05</span>
+            <span class="tag-outline" id="home-count-wishes">Surprise</span>
+          </div>
+          <h3 class="card-title">Birthday Wishes &amp; Surprise</h3>
+          <p class="prose-muted" style="margin: 0;">Interactive blow-out cake candles, pop-the-balloon blessings, birthday wishes wall, and a gift reveal.</p>
+          <span class="btn btn-ghost btn-sm" style="align-self: flex-start; padding-left: 0;">
+            <span>Open Celebration</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GitHub Pages Quick-Edit Guide Card -->
+    <section class="card card-grape" aria-labelledby="gh-guide-heading">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Built for GitHub Pages</span>
+          <h2 id="gh-guide-heading" class="card-title" style="margin-top: var(--space-xs);">Ready to Host &amp; Easy to Customize</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleCustomizePanel()">
+          <i data-lucide="edit-3" aria-hidden="true"></i>
+          <span>Open Live Customizer</span>
+        </button>
+      </div>
+      <p class="prose-muted" style="margin: 0;">This entire celebration lives in one portable HTML file. Rename it to <code>index.html</code> in your GitHub repository, drop personal photos into a <code>photos/</code> folder beside it (or edit the <code>SITE_CONFIG</code> block at the top of the script), and enable GitHub Pages in repository settings.</p>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       PAGE 1: MEMORIES & INSIDE JOKES
+       ========================================================= -->
+  <main id="page-memories" class="page-view" aria-labelledby="memories-page-title">
+    <section class="page-banner">
+      <div class="page-banner-text">
+        <span class="badge">Page 01 · Memory Album &amp; Jokes</span>
+        <h1 id="memories-page-title" class="section-heading">Favorite <em>Memories</em> &amp; Inside Jokes</h1>
+        <p class="prose-muted" style="margin: 0;">Every shared laugh, spontaneous detour, and secret catchphrase that belongs only to us. Filter by vibe, heart your favorites, or tap any joke card to reveal the punchline.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="toggleAddMemoryForm()">
+        <i data-lucide="plus" aria-hidden="true"></i>
+        <span>Add a Memory</span>
+      </button>
+    </section>
+
+    <!-- Add Memory Form -->
+    <section id="add-memory-form-panel" class="card card-grape" style="display: none;">
+      <div class="cluster-row">
+        <h2 class="card-title">Add a New Shared Memory</h2>
+        <button type="button" class="btn btn-soft btn-sm" onclick="toggleAddMemoryForm()">Cancel</button>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label" for="mem-title-in">Memory Title</label>
+          <input id="mem-title-in" class="input-pill" type="text" placeholder="e.g., Sunset Chai on the Rooftop">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mem-when-in">When &amp; Where (Editable Tag)</label>
+          <input id="mem-when-in" class="input-pill" type="text" placeholder="e.g., October 2025 · Campus">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mem-cat-in">Category</label>
+          <select id="mem-cat-in" class="select-pill">
+            <option value="Adventures">Adventures</option>
+            <option value="Late Nights">Late Nights</option>
+            <option value="Milestones">Milestones</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="mem-story-in">Memory Story</label>
+        <textarea id="mem-story-in" class="textarea-box" placeholder="Write the moment you never want to forget..."></textarea>
+      </div>
+      <div class="cluster-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveNewMemory()">Save Memory Card</button>
+        <span id="mem-form-feedback" class="status-toast" style="display: none;" role="status"></span>
+      </div>
+    </section>
+
+    <!-- Favorite Shared Memories -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <div class="cluster-row">
+        <h2 class="card-title">Shared Memory Cards</h2>
+        <div class="filter-strip" role="group" aria-label="Filter memories by category">
+          <button type="button" class="filter-chip is-selected" data-mem-filter="All" onclick="setMemoryFilter('All')">All</button>
+          <button type="button" class="filter-chip" data-mem-filter="Adventures" onclick="setMemoryFilter('Adventures')">Adventures</button>
+          <button type="button" class="filter-chip" data-mem-filter="Late Nights" onclick="setMemoryFilter('Late Nights')">Late Nights</button>
+          <button type="button" class="filter-chip" data-mem-filter="Milestones" onclick="setMemoryFilter('Milestones')">Milestones</button>
+        </div>
+      </div>
+      <div id="memories-grid" class="card-grid"></div>
+    </section>
+
+    <!-- Inside Jokes Vault -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Tap Cards to Reveal</span>
+          <h2 class="section-heading">The Inside <em>Jokes</em> Vault</h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddJokeForm()">
+          <i data-lucide="laugh" aria-hidden="true"></i>
+          <span>Add Inside Joke</span>
+        </button>
+      </div>
+
+      <section id="add-joke-form-panel" class="card" style="display: none;">
+        <div class="cluster-row">
+          <h3 class="card-title">Add an Inside Joke</h3>
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAddJokeForm()">Cancel</button>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="joke-setup-in">Code Phrase / Setup</label>
+            <input id="joke-setup-in" class="input-pill" type="text" placeholder="e.g., 'I will be ready in 5 minutes'">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="joke-tag-in">Tag</label>
+            <input id="joke-tag-in" class="input-pill" type="text" placeholder="e.g., Classic Sweta">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="joke-punch-in">Punchline / Backstory</label>
+          <textarea id="joke-punch-in" class="textarea-box" placeholder="What actually happened..."></textarea>
+        </div>
+        <div class="cluster-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="saveNewJoke()">Add Joke Card</button>
+          <span id="joke-form-feedback" class="status-toast" style="display: none;" role="status"></span>
+        </div>
+      </section>
+
+      <div id="jokes-grid" class="card-grid"></div>
+    </section>
+
+    <div class="page-stepper">
+      <button type="button" class="btn btn-soft" onclick="navigateTo('home')">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Back to Home</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="navigateTo('photos')">
+        <span>Next: 2. Photo Album</span>
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 2: PHOTOS — PHOTOGRAPHIC MEMORY ALBUM
+       ========================================================= -->
+  <main id="page-photos" class="page-view" aria-labelledby="photos-page-title">
+    <section class="page-banner">
+      <div class="page-banner-text">
+        <span class="badge badge-sky">Page 02 · Customizable Photo Slots</span>
+        <h1 id="photos-page-title" class="section-heading">Photographic <em>Memory</em> Album</h1>
+        <p class="prose-muted" style="margin: 0;">Six polaroid-style photo slots ready for Sweta’s favorite snapshots. Preview local photos directly on any card, edit captions inline, or place image files in a <code>photos/</code> folder when publishing to GitHub Pages.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="addPhotoSlot()">
+        <i data-lucide="image-plus" aria-hidden="true"></i>
+        <span>Add Photo Slot</span>
+      </button>
+    </section>
+
+    <div class="filter-strip" role="group" aria-label="Filter photos by pastel frame">
+      <button type="button" class="filter-chip is-selected" data-photo-filter="all" onclick="setPhotoFilter('all')">All Frames</button>
+      <button type="button" class="filter-chip" data-photo-filter="rose" onclick="setPhotoFilter('rose')">Rose</button>
+      <button type="button" class="filter-chip" data-photo-filter="lavender" onclick="setPhotoFilter('lavender')">Lavender</button>
+      <button type="button" class="filter-chip" data-photo-filter="sky" onclick="setPhotoFilter('sky')">Sky</button>
+      <button type="button" class="filter-chip" data-photo-filter="butter" onclick="setPhotoFilter('butter')">Buttercream</button>
+    </div>
+
+    <div id="photos-grid" class="card-grid"></div>
+
+    <div class="page-stepper">
+      <button type="button" class="btn btn-soft" onclick="navigateTo('memories')">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Previous: 1. Memories</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="navigateTo('messages')">
+        <span>Next: 3. Messages for Ourselves</span>
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 3: MESSAGES FOR OURSELVES
+       ========================================================= -->
+  <main id="page-messages" class="page-view" aria-labelledby="messages-page-title">
+    <section class="page-banner">
+      <div class="page-banner-text">
+        <span class="badge badge-lavender">Page 03 · Heartfelt Notes &amp; Promises</span>
+        <h1 id="messages-page-title" class="section-heading"><em>Messages</em> for Ourselves</h1>
+        <p class="prose-muted" style="margin: 0;">Words written to keep—a dedicated birthday letter to Sweta Kumari, friendship reminders, and sealed "Open When…" envelopes for all the seasons ahead.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="toggleAddMessageForm()">
+        <i data-lucide="pen-line" aria-hidden="true"></i>
+        <span>Write a Note</span>
+      </button>
+    </section>
+
+    <!-- Featured Main Birthday Note -->
+    <article class="card" style="padding: var(--space-xl); box-shadow: var(--shadow-pink);">
+      <div class="cluster-row">
+        <span class="badge">Special Birthday Note Dedicated to Sweta Kumari</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="toggleEditMainLetter()">
+          <i data-lucide="edit-2" aria-hidden="true"></i>
+          <span>Edit Main Letter</span>
+        </button>
+      </div>
+      <h2 class="card-title">Dear Sweta,</h2>
+      <p id="main-letter-display" class="prose" style="margin: 0; white-space: pre-line;"></p>
+      <div id="main-letter-editor" style="display: none; gap: var(--space-md);">
+        <div class="field-group">
+          <label class="field-label" for="main-letter-textarea">Edit Special Birthday Note</label>
+          <textarea id="main-letter-textarea" class="textarea-box" style="min-height: 160px;"></textarea>
+        </div>
+        <div class="cluster-start">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveMainLetter()">Save Letter</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleEditMainLetter()">Cancel</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Add New Friendship / Future-Self Message -->
+    <section id="add-message-form-panel" class="card card-grape" style="display: none;">
+      <div class="cluster-row">
+        <h2 class="card-title">Write a Message or "Open When…" Card</h2>
+        <button type="button" class="btn btn-soft btn-sm" onclick="toggleAddMessageForm()">Cancel</button>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label" for="msg-title-in">Card Title / Prompt</label>
+          <input id="msg-title-in" class="input-pill" type="text" placeholder="e.g., Open when you achieve a big goal">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="msg-from-in">From</label>
+          <input id="msg-from-in" class="input-pill" type="text" placeholder="e.g., Your Best Friend / Future Us">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="msg-type-in">Note Style</label>
+          <select id="msg-type-in" class="select-pill">
+            <option value="envelope">Sealed "Open When…" Envelope</option>
+            <option value="note">Open Friendship Note</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="msg-body-in">Your Message</label>
+        <textarea id="msg-body-in" class="textarea-box" placeholder="Write something warm, honest, and memorable..."></textarea>
+      </div>
+      <div class="cluster-row">
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveNewMessage()">Add Message Card</button>
+        <span id="msg-form-feedback" class="status-toast" style="display: none;" role="status"></span>
+      </div>
+    </section>
+
+    <!-- Messages & Envelopes Grid -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <h2 class="card-title">Friendship Notes &amp; Sealed Envelopes</h2>
+      <div id="messages-grid" class="card-grid"></div>
+    </section>
+
+    <div class="page-stepper">
+      <button type="button" class="btn btn-soft" onclick="navigateTo('photos')">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Previous: 2. Photo Album</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="navigateTo('world-events')">
+        <span>Next: 4. World Events When Born</span>
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 4: WORLD EVENTS WHEN YOU WERE BORN
+       ========================================================= -->
+  <main id="page-world-events" class="page-view" aria-labelledby="world-page-title">
+    <section class="page-banner">
+      <div class="page-banner-text">
+        <span class="badge badge-butter">Page 04 · Historical Almanac</span>
+        <h1 id="world-page-title" class="section-heading">World Events When <em>You</em> Were Born</h1>
+        <p class="prose-muted" style="margin: 0;">Explore notable world milestones on January 3rd and around the year Sweta was born. Set her exact birth year below to personalize every calculation and timeline card.</p>
+      </div>
+    </section>
+
+    <!-- Birth Year Selector Card -->
+    <section class="card card-grape">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Editable Birth Year Placeholder</span>
+          <h2 class="card-title" style="margin-top: var(--space-xs);">Select or Enter Sweta’s Birth Year</h2>
+        </div>
+        <span class="badge badge-butter" id="birth-year-status-badge">Active Year: 2000 (Placeholder)</span>
+      </div>
+
+      <div class="form-row">
+        <div class="field-group">
+          <label class="field-label" for="page4-birth-year-input">Birth Year (1950–2020)</label>
+          <input id="page4-birth-year-input" class="input-pill" type="number" min="1950" max="2020" value="2000" oninput="updateBirthYearFromInput(this.value)">
+        </div>
+        <div class="field-group" style="grid-column: span 2;">
+          <span class="field-label">Quick Year Presets</span>
+          <div class="filter-strip" id="birth-year-presets">
+            <button type="button" class="filter-chip" data-year="1997" onclick="setBirthYear(1997)">1997</button>
+            <button type="button" class="filter-chip" data-year="1998" onclick="setBirthYear(1998)">1998</button>
+            <button type="button" class="filter-chip" data-year="1999" onclick="setBirthYear(1999)">1999</button>
+            <button type="button" class="filter-chip is-selected" data-year="2000" onclick="setBirthYear(2000)">2000</button>
+            <button type="button" class="filter-chip" data-year="2001" onclick="setBirthYear(2001)">2001</button>
+            <button type="button" class="filter-chip" data-year="2002" onclick="setBirthYear(2002)">2002</button>
+            <button type="button" class="filter-chip" data-year="2003" onclick="setBirthYear(2003)">2003</button>
+            <button type="button" class="filter-chip" data-year="2004" onclick="setBirthYear(2004)">2004</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Birthdate Snapshot Stats -->
+    <section class="stat-row" aria-label="Birthday facts for selected year">
+      <div class="stat-tile">
+        <span class="kicker-label">Born On A</span>
+        <span class="stat-value" id="stat-weekday">Monday</span>
+        <span class="prose-muted" id="stat-fulldate">January 3, 2000</span>
+      </div>
+      <div class="stat-tile">
+        <span class="kicker-label">Turning On Jan 3, 2027</span>
+        <span class="stat-value" id="stat-turning-age">27</span>
+        <span class="prose-muted">Years of brilliance</span>
+      </div>
+      <div class="stat-tile">
+        <span class="kicker-label">Days Since Birth</span>
+        <span class="stat-value" id="stat-days-lived">9,845</span>
+        <span class="prose-muted">As of Dec 17, 2026</span>
+      </div>
+      <div class="stat-tile">
+        <span class="kicker-label">Zodiac &amp; Birthstone</span>
+        <span class="stat-value" style="font-size: var(--subhead-size);">Capricorn</span>
+        <span class="prose-muted">Garnet · Carnation &amp; Snowdrop</span>
+      </div>
+    </section>
+
+    <!-- Birth Year Highlights + Custom Family Event -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Around Her Arrival</span>
+          <h2 class="section-heading" id="birthyear-events-heading">The World in <em>2000</em></h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAddBirthYearEvent()">
+          <i data-lucide="plus" aria-hidden="true"></i>
+          <span>Add Personal / Family Fact</span>
+        </button>
+      </div>
+
+      <section id="add-year-event-panel" class="card" style="display: none;">
+        <div class="cluster-row">
+          <h3 class="card-title">Add a Personal Milestone for This Birth Year</h3>
+          <button type="button" class="btn btn-soft btn-sm" onclick="toggleAddBirthYearEvent()">Cancel</button>
+        </div>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="year-event-tag">Label (e.g., Family Memory / Song)</label>
+            <input id="year-event-tag" class="input-pill" type="text" placeholder="e.g., Family Note">
+          </div>
+          <div class="field-group" style="grid-column: span 2;">
+            <label class="field-label" for="year-event-text">What Happened Around Her Birth</label>
+            <input id="year-event-text" class="input-pill" type="text" placeholder="e.g., Everyone stayed up waiting for the winter snow...">
+          </div>
+        </div>
+        <div class="cluster-start">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomYearEvent()">Add to Year Card</button>
+          <span id="year-event-feedback" class="status-toast" style="display: none;" role="status"></span>
+        </div>
+      </section>
+
+      <div id="birthyear-events-grid" class="card-grid"></div>
+    </section>
+
+    <!-- January 3rd Throughout History -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <div>
+        <span class="kicker-label">Shared Birthday With History</span>
+        <h2 class="section-heading">Notable Events on <em>January 3rd</em></h2>
+      </div>
+      <div id="jan3-history-list" class="timeline-list"></div>
+    </section>
+
+    <div class="page-stepper">
+      <button type="button" class="btn btn-soft" onclick="navigateTo('messages')">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Previous: 3. Messages</span>
+      </button>
+      <button type="button" class="btn btn-primary" onclick="navigateTo('wishes')">
+        <span>Next: 5. Wishes &amp; Surprise</span>
+        <i data-lucide="arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       PAGE 5: BIRTHDAY WISHES & SURPRISE CELEBRATION
+       ========================================================= -->
+  <main id="page-wishes" class="page-view" aria-labelledby="wishes-page-title">
+    <section class="page-banner">
+      <div class="page-banner-text">
+        <span class="badge badge-mint">Page 05 · Grand Finale</span>
+        <h1 id="wishes-page-title" class="section-heading">Birthday <em>Wishes</em> &amp; Surprise Celebration</h1>
+        <p class="prose-muted" style="margin: 0;">Make a wish, blow out the birthday candles, pop every pastel balloon for a hidden blessing, unwrap Sweta’s birthday surprise, and sign the wishes wall.</p>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="launchConfettiCelebration()">
+        <i data-lucide="party-popper" aria-hidden="true"></i>
+        <span>Celebration Confetti</span>
+      </button>
+    </section>
+
+    <!-- Interactive Cake + Surprise Unwrap -->
+    <section class="celebration-stage">
+      <!-- Cake Card -->
+      <article class="card" style="align-items: center; text-align: center;">
+        <span class="badge">Interactive Birthday Cake</span>
+        <h2 class="card-title">Tap Candles to Blow Them Out</h2>
+        <p class="prose-muted" id="cake-status-text" style="margin: 0;">5 glowing candles waiting for a January 3rd wish.</p>
+
+        <div class="cake-svg-wrap">
+          <svg viewBox="0 0 320 230" width="100%" height="auto" role="img" aria-label="Pastel birthday cake with 5 interactive candles">
+            <!-- Plate -->
+            <ellipse cx="160" cy="204" rx="126" ry="16" fill="var(--secondary-container)"/>
+            <!-- Bottom Cake Layer -->
+            <rect x="64" y="136" width="192" height="62" rx="18" fill="var(--primary-container)"/>
+            <!-- Bottom Frosting Drip -->
+            <path d="M64 148 Q84 166 104 148 Q124 168 144 148 Q164 166 184 148 Q204 168 224 148 Q242 164 256 148 L256 136 L64 136 Z" fill="var(--surface-container-low)"/>
+            <!-- Top Cake Layer -->
+            <rect x="88" y="88" width="144" height="52" rx="16" fill="var(--sky-container)"/>
+            <!-- Top Frosting -->
+            <path d="M88 100 Q106 116 124 100 Q142 116 160 100 Q178 116 196 100 Q214 114 232 100 L232 88 L88 88 Z" fill="var(--surface-container-low)"/>
+            <!-- Decorative Sprinkles -->
+            <circle cx="114" cy="172" r="4" fill="var(--primary)"/>
+            <circle cx="160" cy="176" r="4" fill="var(--secondary)"/>
+            <circle cx="206" cy="170" r="4" fill="var(--tertiary)"/>
+            <circle cx="136" cy="122" r="3.5" fill="var(--primary)"/>
+            <circle cx="186" cy="122" r="3.5" fill="var(--secondary)"/>
+
+            <!-- 5 Interactive Candles -->
+            <g class="candle-btn" tabindex="0" role="button" aria-label="Toggle candle 1" onclick="toggleCandle(0)" onkeydown="handleCandleKey(event, 0)">
+              <rect x="104" y="48" width="10" height="40" rx="5" fill="var(--primary)"/>
+              <path id="flame-0" class="candle-flame" d="M109 24 C115 32 115 44 109 44 C103 44 103 32 109 24 Z" fill="var(--data-4)"/>
+            </g>
+            <g class="candle-btn" tabindex="0" role="button" aria-label="Toggle candle 2" onclick="toggleCandle(1)" onkeydown="handleCandleKey(event, 1)">
+              <rect x="130" y="44" width="10" height="44" rx="5" fill="var(--secondary)"/>
+              <path id="flame-1" class="candle-flame" d="M135 20 C141 28 141 40 135 40 C129 40 129 28 135 20 Z" fill="var(--data-4)"/>
+            </g>
+            <g class="candle-btn" tabindex="0" role="button" aria-label="Toggle candle 3" onclick="toggleCandle(2)" onkeydown="handleCandleKey(event, 2)">
+              <rect x="155" y="40" width="10" height="48" rx="5" fill="var(--tertiary)"/>
+              <path id="flame-2" class="candle-flame" d="M160 16 C166 24 166 36 160 36 C154 36 154 24 160 16 Z" fill="var(--data-4)"/>
+            </g>
+            <g class="candle-btn" tabindex="0" role="button" aria-label="Toggle candle 4" onclick="toggleCandle(3)" onkeydown="handleCandleKey(event, 3)">
+              <rect x="180" y="44" width="10" height="44" rx="5" fill="var(--secondary)"/>
+              <path id="flame-3" class="candle-flame" d="M185 20 C191 28 191 40 185 40 C179 40 179 28 185 20 Z" fill="var(--data-4)"/>
+            </g>
+            <g class="candle-btn" tabindex="0" role="button" aria-label="Toggle candle 5" onclick="toggleCandle(4)" onkeydown="handleCandleKey(event, 4)">
+              <rect x="206" y="48" width="10" height="40" rx="5" fill="var(--primary)"/>
+              <path id="flame-4" class="candle-flame" d="M211 24 C217 32 217 44 211 44 C205 44 205 32 211 24 Z" fill="var(--data-4)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cluster-start">
+          <button type="button" class="btn btn-primary btn-sm" onclick="blowOutAllCandles()">Make a Wish &amp; Blow All</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="relightAllCandles()">Relight Candles</button>
+        </div>
+      </article>
+
+      <!-- Surprise Gift Reveal Card -->
+      <article class="card card-grape" style="justify-content: space-between;">
+        <div style="display: grid; gap: var(--space-md);">
+          <span class="badge badge-butter">Sweta’s Special Surprise</span>
+          <h2 class="card-title">Unwrap Your Birthday Treat</h2>
+          <p class="prose-muted" style="margin: 0;">A little celebratory surprise prepared especially for January 3rd. Tap the seal below when you are ready!</p>
+
+          <div id="surprise-sealed-box" style="background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-xl); text-align: center; display: grid; gap: var(--space-md); justify-items: center;">
+            <i data-lucide="gift" aria-hidden="true" style="width: 40px; height: 40px; color: var(--primary);"></i>
+            <p class="card-title" style="margin: 0;">Sealed Birthday Surprise</p>
+            <button type="button" class="btn btn-secondary" onclick="unwrapSurpriseGift()">Unwrap Surprise</button>
+          </div>
+
+          <div id="surprise-revealed-box" style="display: none; background: var(--butter-container); border-radius: var(--rounded); padding: var(--space-xl); gap: var(--space-sm);">
+            <span class="badge">Birthday Voucher Unlocked</span>
+            <h3 class="card-title" id="surprise-voucher-text" style="margin-top: var(--space-xs);">One Unforgettable Birthday Dinner &amp; Dessert Treat on Us</h3>
+            <p class="prose-muted" style="margin: 0;">Valid anytime in 2027—pick your favorite place, bring your biggest smile, and celebrate in style.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" style="align-self: flex-start;" onclick="toggleCustomizePanel()">
+          <i data-lucide="edit-3" aria-hidden="true"></i>
+          <span>Customize Surprise Voucher Text</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Pop the Pastel Balloons -->
+    <section class="card card-sky">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Interactive Blessings</span>
+          <h2 class="card-title" style="margin-top: var(--space-xs);">Pop All 5 Pastel Balloons</h2>
+        </div>
+        <span class="badge badge-sky" id="balloon-count-pill">0 / 5 Popped</span>
+      </div>
+      <div id="balloon-row" class="balloon-row"></div>
+    </section>
+
+    <!-- Birthday Wishes Wall -->
+    <section style="display: grid; gap: var(--space-lg);">
+      <div class="cluster-row">
+        <div>
+          <span class="kicker-label">Wishes Wall</span>
+          <h2 class="section-heading">Celebrate <em>Sweta</em> With a Wish</h2>
+        </div>
+        <span class="badge badge-lavender" id="wishes-total-pill">4 Wishes</span>
+      </div>
+
+      <!-- Sign Wishes Wall Form -->
+      <section class="card">
+        <h3 class="card-title">Sign the Birthday Wall</h3>
+        <div class="form-row">
+          <div class="field-group">
+            <label class="field-label" for="wish-author-in">Your Name</label>
+            <input id="wish-author-in" class="input-pill" type="text" placeholder="e.g., Ananya">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="wish-rel-in">Relation / Tag</label>
+            <input id="wish-rel-in" class="input-pill" type="text" placeholder="e.g., College Bestie">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="wish-tint-in">Sticker Accent</label>
+            <select id="wish-tint-in" class="select-pill">
+              <option value="pink">Bubblegum Rose</option>
+              <option value="lavender">Soft Lavender</option>
+              <option value="sky">Pastel Sky</option>
+              <option value="butter">Buttercream</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="wish-msg-in">Your Birthday Wish for Sweta</label>
+          <textarea id="wish-msg-in" class="textarea-box" placeholder="Write a birthday wish, toast, or blessing for the year ahead..."></textarea>
+        </div>
+        <div class="cluster-row">
+          <button type="button" class="btn btn-primary" onclick="submitNewWish()">
+            <i data-lucide="send" aria-hidden="true"></i>
+            <span>Post Wish &amp; Pop Confetti</span>
+          </button>
+          <span id="wish-form-feedback" class="status-toast" style="display: none;" role="status"></span>
+        </div>
+      </section>
+
+      <div id="wishes-wall-grid" class="card-grid"></div>
+    </section>
+
+    <div class="page-stepper">
+      <button type="button" class="btn btn-soft" onclick="navigateTo('world-events')">
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        <span>Previous: 4. World Events</span>
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="navigateTo('home')">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span>Back to Landing Page</span>
+      </button>
+    </div>
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+/* ============================================================================
+   GITHUB PAGES QUICK-EDIT CONFIG (SITE_CONFIG)
+   Edit any of the text, photo paths, birth year, memories, or messages below
+   before pushing to GitHub Pages, or customize live inside the website!
+   ============================================================================ */
+const DEFAULT_SITE_CONFIG = {
+  profile: {
+    birthdayPerson: `Sweta Kumari`,
+    birthMonthDay: `January 3`,
+    birthYear: 2000,
+    heroSubtitle: `A pastel digital scrapbook built to celebrate January 3rd—packed with favorite memories, inside jokes, personal photo slots, heartfelt letters, and a birthday surprise.`,
+    mainLetter: `Happy Birthday! Having you in our lives makes ordinary afternoons feel warmer, chaotic plans turn into the best stories, and hard weeks feel lighter just because we can laugh about them together.\n\nThis keepsake was built as a permanent little corner of the internet for January 3rd—a place to keep our favorite moments, inside jokes, and reminders of how deeply you are appreciated. May this next chapter bring you calm mornings, bold adventures, and every joy you quietly wish for.\n\n[Customize note: Edit this message directly with the "Edit Main Letter" button or inside SITE_CONFIG before publishing to GitHub Pages.]`,
+    surpriseVoucher: `One Unforgettable Birthday Dinner & Dessert Treat on Us`,
+    birthdayModePreview: false
+  },
+  memories: [
+    {
+      id: `mem-1`,
+      title: `The Spontaneous Late-Evening Chai Detour`,
+      whenWhere: `[Edit Date / Place — e.g., Monsoon 2024]`,
+      category: `Adventures`,
+      story: `What started as a ten-minute errand turned into two hours of talking over steaming cups of chai, watching the rain, and refusing to check the time. [Customize with your favorite spontaneous outing!]`,
+      liked: true
+    },
+    {
+      id: `mem-2`,
+      title: `Midnight Birthday Prep & Laughter`,
+      whenWhere: `[Edit Date / Place — e.g., Last January 3rd]`,
+      category: `Late Nights`,
+      story: `Trying to keep a straight face while hiding snacks and countdown timers until midnight hit. Somehow the chaotic behind-the-scenes moment became better than the main event.`,
+      liked: false
+    },
+    {
+      id: `mem-3`,
+      title: `Celebrating Your Big Milestone`,
+      whenWhere: `[Edit Date / Place — e.g., Graduation / New Chapter]`,
+      category: `Milestones`,
+      story: `Watching your hard work pay off and seeing that unmistakable proud smile. Here is to many more moments where you surprise yourself with how far you have come.`,
+      liked: true
+    },
+    {
+      id: `mem-4`,
+      title: `The Golden Hour Photo Walk`,
+      whenWhere: `[Edit Date / Place — e.g., Botanical Park]`,
+      category: `Adventures`,
+      story: `Taking forty nearly identical pictures just to get the lighting right, and ending up keeping the candid blurry one because it captured the best laugh.`,
+      liked: false
+    }
+  ],
+  insideJokes: [
+    {
+      id: `joke-1`,
+      tag: `Classic Sweta`,
+      setup: `"I am literally leaving in five minutes."`,
+      punchline: `Translation: Has not yet chosen an outfit, is still finishing one more snack, and will arrive twenty-five minutes later with zero regrets.`,
+      revealed: false
+    },
+    {
+      id: `joke-2`,
+      tag: `Food Rule`,
+      setup: `"I do not want to order anything, I am full."`,
+      punchline: `Proceeds to inspect everyone else’s plate within ninety seconds and claims the best bite as "quality testing."`,
+      revealed: false
+    },
+    {
+      id: `joke-3`,
+      tag: `Group Chat Lore`,
+      setup: `"Okay, quick voice note—two seconds."`,
+      punchline: `Audio length: 4 minutes and 38 seconds, complete with plot twists, side quests, and a cliffhanger.`,
+      revealed: false
+    },
+    {
+      id: `joke-4`,
+      tag: `Playlist Moment`,
+      setup: `"Just one calm song before we head back."`,
+      punchline: `Turns the entire car or room into an impromptu concert where nobody remembers the second verse accurately.`,
+      revealed: false
+    }
+  ],
+  photoSlots: [
+    {
+      id: `photo-1`,
+      slotLabel: `Slot 01 · Favorite Candid`,
+      fileHint: `photos/memory-01.jpg`,
+      caption: `[Edit caption: The laugh that makes every photo worth framing]`,
+      dateLabel: `Add Date · Place`,
+      tint: `rose`
+    },
+    {
+      id: `photo-2`,
+      slotLabel: `Slot 02 · Golden Hour`,
+      fileHint: `photos/memory-02.jpg`,
+      caption: `[Edit caption: Warm sunlight and good company]`,
+      dateLabel: `Add Date · Place`,
+      tint: `butter`
+    },
+    {
+      id: `photo-3`,
+      slotLabel: `Slot 03 · Celebration Throwback`,
+      fileHint: `photos/memory-03.jpg`,
+      caption: `[Edit caption: Cake, confetti, and bright smiles]`,
+      dateLabel: `January 3`,
+      tint: `lavender`
+    },
+    {
+      id: `photo-4`,
+      slotLabel: `Slot 04 · Weekend Escape`,
+      fileHint: `photos/memory-04.jpg`,
+      caption: `[Edit caption: Our favorite little getaway]`,
+      dateLabel: `Add Date · Place`,
+      tint: `sky`
+    },
+    {
+      id: `photo-5`,
+      slotLabel: `Slot 05 · Unfiltered & Silly`,
+      fileHint: `photos/memory-05.jpg`,
+      caption: `[Edit caption: Zero posing, pure chaos]`,
+      dateLabel: `Add Date · Place`,
+      tint: `rose`
+    },
+    {
+      id: `photo-6`,
+      slotLabel: `Slot 06 · Here Is to Next Year`,
+      fileHint: `photos/memory-06.jpg`,
+      caption: `[Edit caption: Ready for everything 2027 brings]`,
+      dateLabel: `January 3, 2027`,
+      tint: `lavender`
+    }
+  ],
+  messages: [
+    {
+      id: `msg-1`,
+      type: `envelope`,
+      title: `Open when you need a reminder of how loved you are`,
+      from: `From Your Friends`,
+      body: `On the days when life feels loud or tiring, please remember that you never have to carry everything alone. We are cheering for you on the quiet days just as loudly as on January 3rd.`,
+      unsealed: false
+    },
+    {
+      id: `msg-2`,
+      type: `envelope`,
+      title: `Open when you doubt your next big step`,
+      from: `A Promise to Ourselves`,
+      body: `Look back at everything you once worried about and eventually handled with grace. You are far braver and wiser than you give yourself credit for—take the leap.`,
+      unsealed: false
+    },
+    {
+      id: `msg-3`,
+      type: `envelope`,
+      title: `Open on a rainy evening with warm tea`,
+      from: `For Cozy Days`,
+      body: `Put your phone on silent for an hour, play your favorite comfort album, and let yourself rest without guilt. Good things are unfolding at their own pace.`,
+      unsealed: false
+    },
+    {
+      id: `msg-4`,
+      type: `note`,
+      title: `Our Friendship Pact for 2027`,
+      from: `Us, Always`,
+      body: `More spontaneous coffee dates, more celebrating small wins, zero waiting for "the right time" to take the photos, and always showing up for each other’s milestones.`,
+      unsealed: true
+    }
+  ],
+  customYearEvents: {},
+  wishes: [
+    {
+      id: `wish-1`,
+      author: `Team Keepsake`,
+      relation: `Birthday Host`,
+      message: `Happy Birthday, Sweta Kumari! Wishing you a radiant year filled with peace, laughter, and unforgettable memories.`,
+      tint: `pink`
+    },
+    {
+      id: `wish-2`,
+      author: `[Edit Friend Name]`,
+      relation: `Best Friend`,
+      message: `May January 3rd always mark the start of your happiest chapters yet. Thank you for being the warmth in every room!`,
+      tint: `lavender`
+    },
+    {
+      id: `wish-3`,
+      author: `[Edit Family / Sibling]`,
+      relation: `Family`,
+      message: `So proud of everything you are becoming. Stay kind, curious, and unapologetically yourself.`,
+      tint: `sky`
+    },
+    {
+      id: `wish-4`,
+      author: `[Edit Friend Name]`,
+      relation: `Squad`,
+      message: `More road trips, more late-night desserts, and zero boring weekends in 2027. Happy Birthday!`,
+      tint: `butter`
+    }
+  ],
+  celebration: {
+    confettiCount: 0,
+    candlesOut: [false, false, false, false, false],
+    balloonsPopped: [false, false, false, false, false],
+    surpriseOpened: false
+  }
+};
+
+/* Verified historical facts on January 3rd and around birth years 1996-2006 */
+const JAN3_HISTORY_EVENTS = [
+  {
+    year: `1959`,
+    title: `Alaska Joins the Union`,
+    detail: `On January 3, 1959, Alaska was formally admitted as the 49th state of the United States.`
+  },
+  {
+    year: `1977`,
+    title: `Apple Computer Incorporated`,
+    detail: `On January 3, 1977, Steve Jobs, Steve Wozniak, and Mike Markkula formally incorporated Apple Computer in Cupertino, California.`
+  },
+  {
+    year: `1999`,
+    title: `Mars Polar Lander Launches`,
+    detail: `On January 3, 1999, NASA launched the Mars Polar Lander spacecraft from Cape Canaveral to study the southern polar region of Mars.`
+  },
+  {
+    year: `2004`,
+    title: `Mars Rover Spirit Lands`,
+    detail: `On January 3, 2004 (PST), NASA’s Mars Exploration Rover Spirit touched down safely inside Gusev Crater and began sending back panoramic images.`
+  },
+  {
+    year: `2009`,
+    title: `Bitcoin Genesis Block Mined`,
+    detail: `On January 3, 2009, the first block (Block 0) of the Bitcoin blockchain was mined, launching modern decentralized digital currency.`
+  }
+];
+
+const BIRTH_YEAR_FACTS = {
+  1996: [
+    { tag: `Space`, title: `Mars Pathfinder Launches`, detail: `NASA launched the Mars Pathfinder mission, carrying the Sojourner rover toward the Red Planet.` },
+    { tag: `Science`, title: `Dolly the Sheep Cloned`, detail: `Researchers at the Roslin Institute in Scotland cloned Dolly, the first mammal cloned from an adult somatic cell.` },
+    { tag: `Culture`, title: `Nintendo 64 Debuts`, detail: `The Nintendo 64 console launched in Japan and North America, introducing a generation to 3D gaming.` }
+  ],
+  1997: [
+    { tag: `Space`, title: `Sojourner Explores Mars`, detail: `NASA’s Mars Pathfinder landed on Mars on July 4, deploying the Sojourner rover to analyze Martian rocks.` },
+    { tag: `Books`, title: `First Harry Potter Published`, detail: `J. K. Rowling’s Harry Potter and the Philosopher’s Stone was first published in the United Kingdom.` },
+    { tag: `World`, title: `Hong Kong Handover`, detail: `Sovereignty over Hong Kong transferred from the United Kingdom to China on July 1, 1997.` }
+  ],
+  1998: [
+    { tag: `Tech`, title: `Google Is Founded`, detail: `Larry Page and Sergey Brin incorporated Google in Menlo Park, California, reshaping how the world searches information.` },
+    { tag: `Space`, title: `First ISS Modules Launch`, detail: `The Zarya and Unity modules were launched and docked in orbit, beginning construction of the International Space Station.` },
+    { tag: `Design`, title: `The First iMac Debuts`, detail: `Apple unveiled the translucent Bondi-blue iMac, bringing bold pastel color into personal computing.` }
+  ],
+  1999: [
+    { tag: `Space`, title: `Mars Polar Lander (Jan 3)`, detail: `Launched on Sweta’s very birthday—January 3, 1999—to investigate water and climate history on Mars.` },
+    { tag: `World`, title: `Euro Launches in 11 Nations`, detail: `The Euro was introduced as a common accounting currency across eleven European Union member states.` },
+    { tag: `Tech`, title: `Wi-Fi Standard Takes Off`, detail: `The Wireless Ethernet Compatibility Alliance formed and coined the name "Wi-Fi" for wireless home networking.` }
+  ],
+  2000: [
+    { tag: `Space`, title: `Continuous Human Presence in Orbit`, detail: `Expedition 1 arrived at the International Space Station in November 2000, beginning continuous human habitation in space.` },
+    { tag: `World`, title: `Y2K Millennium Celebration`, detail: `The world welcomed the year 2000 smoothly after global preparations, ushering in a new millennium.` },
+    { tag: `Sports`, title: `Sydney 2000 Summer Olympics`, detail: `Sydney hosted the 2000 Summer Olympic Games, celebrated worldwide as an unforgettable Games.` }
+  ],
+  2001: [
+    { tag: `Knowledge`, title: `Wikipedia Launches`, detail: `Wikipedia went live on January 15, 2001, growing into the world’s largest collaborative encyclopedia.` },
+    { tag: `Tech`, title: `First iPod Introduced`, detail: `Apple released the original iPod in October 2001, promising "1,000 songs in your pocket."` },
+    { tag: `Cinema`, title: `The Fellowship of the Ring`, detail: `Peter Jackson’s The Lord of the Rings: The Fellowship of the Ring premiered in theaters worldwide.` }
+  ],
+  2002: [
+    { tag: `World`, title: `Euro Cash Enters Circulation`, detail: `Euro banknotes and coins officially entered everyday circulation across twelve European countries on January 1.` },
+    { tag: `Space`, title: `Mars Odyssey Maps Ice`, detail: `NASA’s 2001 Mars Odyssey orbiter began mapping the Martian surface and detected subsurface water ice.` },
+    { tag: `Sports`, title: `Salt Lake City Winter Games`, detail: `Athletes from 78 nations gathered in Utah for the 2002 Winter Olympic Games.` }
+  ],
+  2003: [
+    { tag: `Science`, title: `Human Genome Project Completed`, detail: `An international consortium completed sequencing the human genome, transforming genetics and medicine.` },
+    { tag: `Aviation`, title: `Concorde Final Flight`, detail: `The supersonic Concorde airliner completed its final commercial passenger flights after 27 years of service.` },
+    { tag: `Tech`, title: `Skype Launches`, detail: `Skype launched in 2003, making long-distance voice calls across borders accessible to everyday families and friends.` }
+  ],
+  2004: [
+    { tag: `Space`, title: `Spirit Lands on Mars (Jan 3)`, detail: `On January 3, 2004 (PST), NASA’s Spirit rover landed on Mars, sharing her birthday date with planetary history.` },
+    { tag: `Internet`, title: `Social Web Takes Shape`, detail: `Early social platforms launched from college campuses in 2004, transforming how friends stayed connected.` },
+    { tag: `Sports`, title: `Athens 2004 Summer Olympics`, detail: `The Summer Olympic Games returned to their historic birthplace in Athens, Greece.` }
+  ],
+  2005: [
+    { tag: `Internet`, title: `YouTube Is Founded`, detail: `YouTube launched in February 2005, kicking off the era of user-shared video culture.` },
+    { tag: `Space`, title: `Huygens Lands on Titan`, detail: `The European Space Agency’s Huygens probe touched down on Saturn’s largest moon, Titan, in January 2005.` },
+    { tag: `Tech`, title: `Google Maps Launches`, detail: `Interactive web mapping debuted in 2005, changing how people navigate cities and plan road trips.` }
+  ],
+  2006: [
+    { tag: `Space`, title: `New Horizons Launches to Pluto`, detail: `NASA launched the New Horizons spacecraft in January 2006 on a nine-year journey to the Pluto system.` },
+    { tag: `Science`, title: `Dwarf Planet Reclassification`, detail: `The International Astronomical Union adopted a formal definition of planets, reclassifying Pluto as a dwarf planet.` },
+    { tag: `Internet`, title: `Short-Form Microblogging Debuts`, detail: `Twitter launched publicly in 2006, introducing real-time short status updates.` }
+  ]
+};
+
+const BALLOON_BLESSINGS = [
+  `May your laugh always light up every room`,
+  `Endless happy adventures in 2027`,
+  `May your chai and coffee always stay warm`,
+  `Peace, bold dreams, and steady joy`,
+  `Always surrounded by people who adore you`
+];
+
+/* Deep clone helper */
+function cloneData(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+let appState = cloneData(DEFAULT_SITE_CONFIG);
+appState.activePage = `home`;
+
+let currentMemoryFilter = `All`;
+let currentPhotoFilter = `all`;
+let photoPreviewObjectUrls = {};
+let countdownIntervalId = null;
+
+/* ============================================================================
+   STATE PERSISTENCE (notebookAppApi)
+   ============================================================================ */
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    /* Non-fatal if opened standalone outside sandbox */
+  }
+}
+
+async function loadInitialState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.profile) appState.profile = Object.assign(cloneData(DEFAULT_SITE_CONFIG.profile), saved.profile);
+        if (Array.isArray(saved.memories)) appState.memories = saved.memories;
+        if (Array.isArray(saved.insideJokes)) appState.insideJokes = saved.insideJokes;
+        if (Array.isArray(saved.photoSlots)) appState.photoSlots = saved.photoSlots;
+        if (Array.isArray(saved.messages)) appState.messages = saved.messages;
+        if (saved.customYearEvents && typeof saved.customYearEvents === `object`) appState.customYearEvents = saved.customYearEvents;
+        if (Array.isArray(saved.wishes)) appState.wishes = saved.wishes;
+        if (saved.celebration) appState.celebration = Object.assign(cloneData(DEFAULT_SITE_CONFIG.celebration), saved.celebration);
+        if (saved.activePage) appState.activePage = saved.activePage;
+      }
+    }
+  } catch (err) {
+    /* Fallback to defaults */
+  }
+}
+
+/* ============================================================================
+   MULTI-PAGE NAVIGATION
+   ============================================================================ */
+const VALID_PAGES = [`home`, `memories`, `photos`, `messages`, `world-events`, `wishes`];
+
+function navigateTo(pageId, skipStateSave) {
+  if (!VALID_PAGES.includes(pageId)) pageId = `home`;
+  appState.activePage = pageId;
+
+  VALID_PAGES.forEach(function(id) {
+    const view = document.getElementById(`page-` + id);
+    if (view) {
+      if (id === pageId) view.classList.add(`is-active`);
+      else view.classList.remove(`is-active`);
+    }
+  });
+
+  const navBtns = document.querySelectorAll(`[data-nav]`);
+  navBtns.forEach(function(btn) {
+    if (btn.getAttribute(`data-nav`) === pageId) btn.classList.add(`is-active`);
+    else btn.classList.remove(`is-active`);
+  });
+
+  try {
+    if (window.location.hash !== `#` + pageId) {
+      history.replaceState(null, ``, `#` + pageId);
+    }
+  } catch (e) {}
+
+  window.scrollTo({ top: 0, behavior: `smooth` });
+  if (!skipStateSave) persistState();
+}
+
+function handleHashChange() {
+  const hash = (window.location.hash || ``).replace(`#`, ``);
+  if (VALID_PAGES.includes(hash) && hash !== appState.activePage) {
+    navigateTo(hash, true);
+  }
+}
+
+/* ============================================================================
+   CUSTOMIZE DRAWER & PROFILE SYNC
+   ============================================================================ */
+function toggleCustomizePanel() {
+  const panel = document.getElementById(`customize-panel`);
+  const btn = document.getElementById(`btn-toggle-customize`);
+  if (!panel || !btn) return;
+  const isOpen = panel.classList.toggle(`is-open`);
+  btn.classList.toggle(`is-open`, isOpen);
+  btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+}
+
+function updateCustomProfile() {
+  const nameIn = document.getElementById(`custom-name-input`);
+  const subIn = document.getElementById(`custom-subtitle-input`);
+  const voucherIn = document.getElementById(`custom-voucher-input`);
+
+  if (nameIn && nameIn.value.trim()) appState.profile.birthdayPerson = nameIn.value.trim();
+  if (subIn) appState.profile.subtitle = subIn.value;
+  if (subIn) appState.profile.heroSubtitle = subIn.value;
+  if (voucherIn && voucherIn.value.trim()) appState.profile.surpriseVoucher = voucherIn.value.trim();
+
+  renderProfileText();
+  showCustomizeStatus(`Saved changes for ${appState.profile.birthdayPerson}`);
+  persistState();
+}
+
+function showCustomizeStatus(text, isError) {
+  const el = document.getElementById(`customize-status`);
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle(`is-error`, Boolean(isError));
+}
+
+function renderProfileText() {
+  const fullName = appState.profile.birthdayPerson || `Sweta Kumari`;
+  const parts = fullName.trim().split(/\s+/);
+  const firstName = parts[0] || `Sweta`;
+  const restName = parts.slice(1).join(` `);
+
+  const brandEl = document.getElementById(`header-brand-name`);
+  if (brandEl) brandEl.textContent = `${fullName} · Jan 3`;
+
+  const heroHeadline = document.getElementById(`hero-headline`);
+  if (heroHeadline) {
+    heroHeadline.textContent = ``;
+    heroHeadline.appendChild(document.createTextNode(`Happy Birthday, `));
+    const em = document.createElement(`em`);
+    em.textContent = firstName;
+    heroHeadline.appendChild(em);
+    if (restName) heroHeadline.appendChild(document.createTextNode(` ` + restName));
+  }
+
+  const subEl = document.getElementById(`hero-subtitle-display`);
+  if (subEl) subEl.textContent = appState.profile.heroSubtitle || DEFAULT_SITE_CONFIG.profile.heroSubtitle;
+
+  const voucherEl = document.getElementById(`surprise-voucher-text`);
+  if (voucherEl) voucherEl.textContent = appState.profile.surpriseVoucher || DEFAULT_SITE_CONFIG.profile.surpriseVoucher;
+
+  const nameIn = document.getElementById(`custom-name-input`);
+  if (nameIn && document.activeElement !== nameIn) nameIn.value = fullName;
+  const subIn = document.getElementById(`custom-subtitle-input`);
+  if (subIn && document.activeElement !== subIn) subIn.value = appState.profile.heroSubtitle;
+  const voucherIn = document.getElementById(`custom-voucher-input`);
+  if (voucherIn && document.activeElement !== voucherIn) voucherIn.value = appState.profile.surpriseVoucher;
+
+  const cheerBadge = document.getElementById(`cheer-counter-badge`);
+  if (cheerBadge) cheerBadge.textContent = `Celebration Pops: ${appState.celebration.confettiCount || 0}`;
+
+  updateHomeCounters();
+}
+
+function updateHomeCounters() {
+  const memCount = document.getElementById(`home-count-memories`);
+  if (memCount) memCount.textContent = `${appState.memories.length} Memories · ${appState.insideJokes.length} Jokes`;
+
+  const photoCount = document.getElementById(`home-count-photos`);
+  if (photoCount) photoCount.textContent = `${appState.photoSlots.length} Photo Slots`;
+
+  const msgCount = document.getElementById(`home-count-messages`);
+  if (msgCount) msgCount.textContent = `${appState.messages.length} Letters`;
+
+  const yrPill = document.getElementById(`home-birthyear-pill`);
+  if (yrPill) yrPill.textContent = `Year: ${appState.profile.birthYear}`;
+
+  const wishCount = document.getElementById(`home-count-wishes`);
+  if (wishCount) wishCount.textContent = `${appState.wishes.length} Wishes`;
+
+  const wishPagePill = document.getElementById(`wishes-total-pill`);
+  if (wishPagePill) wishPagePill.textContent = `${appState.wishes.length} Wishes`;
+}
+
+function exportConfigSnippet() {
+  const exportObj = {
+    profile: appState.profile,
+    memories: appState.memories,
+    insideJokes: appState.insideJokes,
+    photoSlots: appState.photoSlots,
+    messages: appState.messages,
+    customYearEvents: appState.customYearEvents,
+    wishes: appState.wishes
+  };
+  const content = `/* Paste into DEFAULT_SITE_CONFIG in index.html for GitHub Pages */\nconst DEFAULT_SITE_CONFIG = ${JSON.stringify(exportObj, null, 2)};\n`;
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `sweta-birthday-config.txt`
+    });
+    showCustomizeStatus(`Exported sweta-birthday-config.txt`);
+  } else {
+    showCustomizeStatus(`Config ready inside script DEFAULT_SITE_CONFIG`);
+  }
+}
+
+function resetAllEdits(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset All Edits</span>`;
+  appState = cloneData(DEFAULT_SITE_CONFIG);
+  appState.activePage = `home`;
+  photoPreviewObjectUrls = {};
+  renderAll();
+  persistState();
+  showCustomizeStatus(`Restored original birthday defaults`);
+}
+
+/* ============================================================================
+   COUNTDOWN TIMER TO JANUARY 3RD
+   ============================================================================ */
+function getNextJan3Target(now) {
+  const year = now.getFullYear();
+  const isTodayJan3 = (now.getMonth() === 0 && now.getDate() === 3);
+  if (isTodayJan3) {
+    return { isBirthdayToday: true, targetDate: new Date(year, 0, 3, 0, 0, 0) };
+  }
+  let targetYear = year;
+  if (now.getMonth() > 0 || (now.getMonth() === 0 && now.getDate() > 3)) {
+    targetYear = year + 1;
+  }
+  return { isBirthdayToday: false, targetDate: new Date(targetYear, 0, 3, 0, 0, 0) };
+}
+
+function padTwo(n) {
+  return String(Math.max(0, n)).padStart(2, `0`);
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const info = getNextJan3Target(now);
+  const showBirthday = Boolean(appState.profile.birthdayModePreview) || info.isBirthdayToday;
+
+  const liveGrid = document.getElementById(`countdown-live-view`);
+  const bdayBanner = document.getElementById(`countdown-today-banner`);
+  const targetPill = document.getElementById(`countdown-target-pill`);
+  const caption = document.getElementById(`countdown-caption`);
+  const previewBtn = document.getElementById(`btn-preview-bday`);
+  const progFill = document.getElementById(`cd-progress-fill`);
+  const progLabel = document.getElementById(`cd-progress-label`);
+
+  if (previewBtn) {
+    previewBtn.innerHTML = appState.profile.birthdayModePreview
+      ? `<i data-lucide="clock" aria-hidden="true"></i><span>Return to Live Countdown</span>`
+      : `<i data-lucide="sparkles" aria-hidden="true"></i><span>Preview Jan 3rd Birthday Mode</span>`;
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  if (showBirthday) {
+    if (liveGrid) liveGrid.style.display = `none`;
+    if (bdayBanner) bdayBanner.style.display = `block`;
+    if (targetPill) targetPill.textContent = `January 3 · Today!`;
+    if (progFill) progFill.style.width = `100%`;
+    if (progLabel) progLabel.textContent = `100%`;
+    if (caption) caption.textContent = `Birthday Mode active! Launch confetti or open Page 5 for cake and wishes.`;
+    return;
+  }
+
+  if (liveGrid) liveGrid.style.display = `grid`;
+  if (bdayBanner) bdayBanner.style.display = `none`;
+
+  const diffMs = Math.max(0, info.targetDate.getTime() - now.getTime());
+  const totalSecs = Math.floor(diffMs / 1000);
+  const days = Math.floor(totalSecs / 86400);
+  const hours = Math.floor((totalSecs % 86400) / 3600);
+  const mins = Math.floor((totalSecs % 3600) / 60);
+  const secs = totalSecs % 60;
+
+  const dEl = document.getElementById(`cd-days`);
+  const hEl = document.getElementById(`cd-hours`);
+  const mEl = document.getElementById(`cd-mins`);
+  const sEl = document.getElementById(`cd-secs`);
+  if (dEl) dEl.textContent = padTwo(days);
+  if (hEl) hEl.textContent = padTwo(hours);
+  if (mEl) mEl.textContent = padTwo(mins);
+  if (sEl) sEl.textContent = padTwo(secs);
+
+  if (targetPill) targetPill.textContent = `Jan 3, ${info.targetDate.getFullYear()}`;
+  const pct = Math.min(99, Math.max(1, Math.round(((365 - days) / 365) * 100)));
+  if (progFill) progFill.style.width = `${pct}%`;
+  if (progLabel) progLabel.textContent = `${pct}%`;
+  if (caption) caption.textContent = `Counting down in your local time to January 3, ${info.targetDate.getFullYear()}.`;
+}
+
+function toggleBirthdayDayPreview() {
+  appState.profile.birthdayModePreview = !appState.profile.birthdayModePreview;
+  updateCountdown();
+  if (appState.profile.birthdayModePreview) launchConfettiCelebration();
+  persistState();
+}
+
+/* ============================================================================
+   PAGE 1: MEMORIES & INSIDE JOKES
+   ============================================================================ */
+function setMemoryFilter(cat) {
+  currentMemoryFilter = cat;
+  document.querySelectorAll(`[data-mem-filter]`).forEach(function(btn) {
+    btn.classList.toggle(`is-selected`, btn.getAttribute(`data-mem-filter`) === cat);
+  });
+  renderMemories();
+}
+
+function toggleAddMemoryForm() {
+  const panel = document.getElementById(`add-memory-form-panel`);
+  if (!panel) return;
+  panel.style.display = panel.style.display === `none` ? `flex` : `none`;
+}
+
+function saveNewMemory() {
+  const titleIn = document.getElementById(`mem-title-in`);
+  const whenIn = document.getElementById(`mem-when-in`);
+  const catIn = document.getElementById(`mem-cat-in`);
+  const storyIn = document.getElementById(`mem-story-in`);
+  const fb = document.getElementById(`mem-form-feedback`);
+  if (!titleIn || !storyIn || !fb) return;
+
+  const title = titleIn.value.trim();
+  const story = storyIn.value.trim();
+  if (!title || !story) {
+    fb.textContent = `Please enter both a memory title and story.`;
+    fb.classList.add(`is-error`);
+    fb.style.display = `inline-flex`;
+    return;
+  }
+
+  appState.memories.unshift({
+    id: `mem-` + Date.now(),
+    title: title,
+    whenWhere: (whenIn && whenIn.value.trim()) ? whenIn.value.trim() : `Editable Date · Place`,
+    category: catIn ? catIn.value : `Adventures`,
+    story: story,
+    liked: true
+  });
+
+  titleIn.value = ``;
+  if (whenIn) whenIn.value = ``;
+  storyIn.value = ``;
+  fb.style.display = `none`;
+  fb.classList.remove(`is-error`);
+  toggleAddMemoryForm();
+  renderMemories();
+  updateHomeCounters();
+  persistState();
+}
+
+function toggleMemoryLike(id) {
+  const item = appState.memories.find(function(m) { return m.id === id; });
+  if (!item) return;
+  item.liked = !item.liked;
+  renderMemories();
+  persistState();
+}
+
+function renderMemories() {
+  const grid = document.getElementById(`memories-grid`);
+  if (!grid) return;
+  grid.innerHTML = ``;
+
+  const filtered = appState.memories.filter(function(m) {
+    return currentMemoryFilter === `All` || m.category === currentMemoryFilter;
+  });
+
+  if (filtered.length === 0) {
+    const empty = document.createElement(`div`);
+    empty.className = `card`;
+    empty.innerHTML = `<p class="card-title">No memories in this category yet</p><p class="prose-muted">Add a memory above or switch back to "All".</p>`;
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(function(m) {
+    const card = document.createElement(`article`);
+    card.className = `card`;
+
+    const topRow = document.createElement(`div`);
+    topRow.className = `cluster-row`;
+
+    const catBadge = document.createElement(`span`);
+    catBadge.className = m.category === `Late Nights` ? `badge badge-lavender` : (m.category === `Milestones` ? `badge badge-butter` : `badge`);
+    catBadge.textContent = m.category;
+
+    const whenSpan = document.createElement(`span`);
+    whenSpan.className = `kicker-label`;
+    whenSpan.textContent = m.whenWhere;
+
+    topRow.appendChild(catBadge);
+    topRow.appendChild(whenSpan);
+
+    const h3 = document.createElement(`h3`);
+    h3.className = `card-title`;
+    h3.textContent = m.title;
+
+    const p = document.createElement(`p`);
+    p.className = `prose-muted`;
+    p.style.margin = `0`;
+    p.textContent = m.story;
+
+    const bottomRow = document.createElement(`div`);
+    bottomRow.className = `cluster-row`;
+    bottomRow.style.marginTop = `auto`;
+
+    const likeBtn = document.createElement(`button`);
+    likeBtn.type = `button`;
+    likeBtn.className = m.liked ? `btn btn-primary btn-sm` : `btn btn-soft btn-sm`;
+    likeBtn.setAttribute(`aria-pressed`, m.liked ? `true` : `false`);
+    likeBtn.onclick = function() { toggleMemoryLike(m.id); };
+    likeBtn.innerHTML = `<i data-lucide="heart" aria-hidden="true"></i><span>${m.liked ? `Favorited` : `Favorite`}</span>`;
+
+    bottomRow.appendChild(likeBtn);
+    card.appendChild(topRow);
+    card.appendChild(h3);
+    card.appendChild(p);
+    card.appendChild(bottomRow);
+    grid.appendChild(card);
+  });
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function toggleAddJokeForm() {
+  const panel = document.getElementById(`add-joke-form-panel`);
+  if (!panel) return;
+  panel.style.display = panel.style.display === `none` ? `flex` : `none`;
+}
+
+function saveNewJoke() {
+  const setupIn = document.getElementById(`joke-setup-in`);
+  const tagIn = document.getElementById(`joke-tag-in`);
+  const punchIn = document.getElementById(`joke-punch-in`);
+  const fb = document.getElementById(`joke-form-feedback`);
+  if (!setupIn || !punchIn || !fb) return;
+
+  const setup = setupIn.value.trim();
+  const punch = punchIn.value.trim();
+  if (!setup || !punch) {
+    fb.textContent = `Please fill in both the setup phrase and punchline.`;
+    fb.classList.add(`is-error`);
+    fb.style.display = `inline-flex`;
+    return;
+  }
+
+  appState.insideJokes.unshift({
+    id: `joke-` + Date.now(),
+    tag: (tagIn && tagIn.value.trim()) ? tagIn.value.trim() : `Inside Joke`,
+    setup: setup,
+    punchline: punch,
+    revealed: true
+  });
+
+  setupIn.value = ``;
+  if (tagIn) tagIn.value = ``;
+  punchIn.value = ``;
+  fb.style.display = `none`;
+  fb.classList.remove(`is-error`);
+  toggleAddJokeForm();
+  renderJokes();
+  updateHomeCounters();
+  persistState();
+}
+
+function toggleJokeReveal(id) {
+  const j = appState.insideJokes.find(function(item) { return item.id === id; });
+  if (!j) return;
+  j.revealed = !j.revealed;
+  renderJokes();
+  persistState();
+}
+
+function renderJokes() {
+  const grid = document.getElementById(`jokes-grid`);
+  if (!grid) return;
+  grid.innerHTML = ``;
+
+  appState.insideJokes.forEach(function(j) {
+    const card = document.createElement(`article`);
+    card.className = `joke-card` + (j.revealed ? ` is-revealed` : ``);
+
+    const top = document.createElement(`div`);
+    top.className = `cluster-row`;
+
+    const tag = document.createElement(`span`);
+    tag.className = `badge badge-lavender`;
+    tag.textContent = j.tag;
+
+    const btn = document.createElement(`button`);
+    btn.type = `button`;
+    btn.className = j.revealed ? `btn btn-primary btn-sm` : `btn btn-secondary btn-sm`;
+    btn.setAttribute(`aria-expanded`, j.revealed ? `true` : `false`);
+    btn.onclick = function() { toggleJokeReveal(j.id); };
+    btn.innerHTML = j.revealed
+      ? `<i data-lucide="eye-off" aria-hidden="true"></i><span>Hide</span>`
+      : `<i data-lucide="sparkles" aria-hidden="true"></i><span>Reveal Punchline</span>`;
+
+    top.appendChild(tag);
+    top.appendChild(btn);
+
+    const setup = document.createElement(`h3`);
+    setup.className = `card-title`;
+    setup.textContent = j.setup;
+
+    const punch = document.createElement(`div`);
+    punch.className = `joke-punchline`;
+    const punchText = document.createElement(`p`);
+    punchText.className = `prose`;
+    punchText.style.margin = `0`;
+    punchText.textContent = j.punchline;
+    punch.appendChild(punchText);
+
+    card.appendChild(top);
+    card.appendChild(setup);
+    card.appendChild(punch);
+    grid.appendChild(card);
+  });
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ============================================================================
+   PAGE 2: PHOTOGRAPHIC MEMORY ALBUM
+   ============================================================================ */
+function setPhotoFilter(tint) {
+  currentPhotoFilter = tint;
+  document.querySelectorAll(`[data-photo-filter]`).forEach(function(btn) {
+    btn.classList.toggle(`is-selected`, btn.getAttribute(`data-photo-filter`) === tint);
+  });
+  renderPhotos();
+}
+
+function addPhotoSlot() {
+  const num = appState.photoSlots.length + 1;
+  const padded = String(num).padStart(2, `0`);
+  const tints = [`rose`, `lavender`, `sky`, `butter`];
+  appState.photoSlots.push({
+    id: `photo-` + Date.now(),
+    slotLabel: `Slot ${padded} · New Snapshot`,
+    fileHint: `photos/memory-${padded}.jpg`,
+    caption: `[Edit caption for photo ${padded}]`,
+    dateLabel: `Add Date · Place`,
+    tint: tints[(num - 1) % tints.length]
+  });
+  renderPhotos();
+  updateHomeCounters();
+  persistState();
+}
+
+function handlePhotoFileSelect(slotId, inputEl) {
+  if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+  const file = inputEl.files[0];
+  if (photoPreviewObjectUrls[slotId]) {
+    URL.revokeObjectURL(photoPreviewObjectUrls[slotId]);
+  }
+  photoPreviewObjectUrls[slotId] = URL.createObjectURL(file);
+  renderPhotos();
+}
+
+function updatePhotoSlotMeta(slotId, field, value) {
+  const slot = appState.photoSlots.find(function(s) { return s.id === slotId; });
+  if (!slot) return;
+  slot[field] = value;
+  persistState();
+}
+
+function renderPhotos() {
+  const grid = document.getElementById(`photos-grid`);
+  if (!grid) return;
+  grid.innerHTML = ``;
+
+  const filtered = appState.photoSlots.filter(function(p) {
+    return currentPhotoFilter === `all` || p.tint === currentPhotoFilter;
+  });
+
+  filtered.forEach(function(slot) {
+    const card = document.createElement(`article`);
+    card.className = `photo-card`;
+
+    const frame = document.createElement(`div`);
+    frame.className = `photo-frame tint-` + slot.tint;
+
+    const previewUrl = photoPreviewObjectUrls[slot.id];
+    if (previewUrl) {
+      const img = document.createElement(`img`);
+      img.src = previewUrl;
+      img.alt = slot.caption || slot.slotLabel;
+      frame.appendChild(img);
+    } else {
+      const iconWrap = document.createElement(`div`);
+      iconWrap.innerHTML = `<i data-lucide="image" aria-hidden="true" style="width: 38px; height: 38px; color: var(--on-surface);"></i>`;
+      const pill = document.createElement(`span`);
+      pill.className = `photo-slot-pill`;
+      pill.textContent = slot.slotLabel;
+
+      const hint = document.createElement(`span`);
+      hint.className = `kicker-label`;
+      hint.style.color = `var(--on-surface)`;
+      hint.textContent = `GitHub Path: ${slot.fileHint}`;
+
+      frame.appendChild(iconWrap);
+      frame.appendChild(pill);
+      frame.appendChild(hint);
+    }
+
+    const capGroup = document.createElement(`div`);
+    capGroup.className = `field-group`;
+    const capId = `cap-` + slot.id;
+    const capLbl = document.createElement(`label`);
+    capLbl.className = `field-label`;
+    capLbl.setAttribute(`for`, capId);
+    capLbl.textContent = `Photo Caption`;
+    const capIn = document.createElement(`input`);
+    capIn.id = capId;
+    capIn.type = `text`;
+    capIn.className = `input-pill`;
+    capIn.value = slot.caption;
+    capIn.oninput = function() { updatePhotoSlotMeta(slot.id, `caption`, capIn.value); };
+    capGroup.appendChild(capLbl);
+    capGroup.appendChild(capIn);
+
+    const metaRow = document.createElement(`div`);
+    metaRow.className = `form-row`;
+
+    const dateGroup = document.createElement(`div`);
+    dateGroup.className = `field-group`;
+    const dateId = `date-` + slot.id;
+    const dateLbl = document.createElement(`label`);
+    dateLbl.className = `field-label`;
+    dateLbl.setAttribute(`for`, dateId);
+    dateLbl.textContent = `Date / Place`;
+    const dateIn = document.createElement(`input`);
+    dateIn.id = dateId;
+    dateIn.type = `text`;
+    dateIn.className = `input-pill`;
+    dateIn.value = slot.dateLabel;
+    dateIn.oninput = function() { updatePhotoSlotMeta(slot.id, `dateLabel`, dateIn.value); };
+    dateGroup.appendChild(dateLbl);
+    dateGroup.appendChild(dateIn);
+
+    const tintGroup = document.createElement(`div`);
+    tintGroup.className = `field-group`;
+    const tintId = `tint-` + slot.id;
+    const tintLbl = document.createElement(`label`);
+    tintLbl.className = `field-label`;
+    tintLbl.setAttribute(`for`, tintId);
+    tintLbl.textContent = `Frame Tint`;
+    const tintSel = document.createElement(`select`);
+    tintSel.id = tintId;
+    tintSel.className = `select-pill`;
+    [
+      { v: `rose`, t: `Rose` },
+      { v: `lavender`, t: `Lavender` },
+      { v: `sky`, t: `Sky` },
+      { v: `butter`, t: `Buttercream` }
+    ].forEach(function(opt) {
+      const o = document.createElement(`option`);
+      o.value = opt.v;
+      o.textContent = opt.t;
+      if (slot.tint === opt.v) o.selected = true;
+      tintSel.appendChild(o);
+    });
+    tintSel.onchange = function() {
+      updatePhotoSlotMeta(slot.id, `tint`, tintSel.value);
+      renderPhotos();
+    };
+    tintGroup.appendChild(tintLbl);
+    tintGroup.appendChild(tintSel);
+
+    metaRow.appendChild(dateGroup);
+    metaRow.appendChild(tintGroup);
+
+    const fileGroup = document.createElement(`div`);
+    fileGroup.className = `cluster-row`;
+    const fileInputId = `file-` + slot.id;
+    const fileInput = document.createElement(`input`);
+    fileInput.id = fileInputId;
+    fileInput.type = `file`;
+    fileInput.accept = `image/*`;
+    fileInput.style.display = `none`;
+    fileInput.onchange = function() { handlePhotoFileSelect(slot.id, fileInput); };
+
+    const uploadLabelBtn = document.createElement(`label`);
+    uploadLabelBtn.setAttribute(`for`, fileInputId);
+    uploadLabelBtn.className = `btn btn-soft btn-sm`;
+    uploadLabelBtn.innerHTML = `<i data-lucide="upload" aria-hidden="true"></i><span>${previewUrl ? `Change Preview Photo` : `Preview Local Photo`}</span>`;
+
+    fileGroup.appendChild(fileInput);
+    fileGroup.appendChild(uploadLabelBtn);
+
+    card.appendChild(frame);
+    card.appendChild(capGroup);
+    card.appendChild(metaRow);
+    card.appendChild(fileGroup);
+    grid.appendChild(card);
+  });
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ============================================================================
+   PAGE 3: MESSAGES FOR OURSELVES
+   ============================================================================ */
+function toggleEditMainLetter() {
+  const disp = document.getElementById(`main-letter-display`);
+  const ed = document.getElementById(`main-letter-editor`);
+  const ta = document.getElementById(`main-letter-textarea`);
+  if (!disp || !ed || !ta) return;
+  const editing = ed.style.display === `none`;
+  if (editing) {
+    ta.value = appState.profile.mainLetter;
+    ed.style.display = `grid`;
+    disp.style.display = `none`;
+  } else {
+    ed.style.display = `none`;
+    disp.style.display = `block`;
+  }
+}
+
+function saveMainLetter() {
+  const ta = document.getElementById(`main-letter-textarea`);
+  if (!ta) return;
+  if (ta.value.trim()) appState.profile.mainLetter = ta.value;
+  renderMessages();
+  toggleEditMainLetter();
+  persistState();
+}
+
+function toggleAddMessageForm() {
+  const panel = document.getElementById(`add-message-form-panel`);
+  if (!panel) return;
+  panel.style.display = panel.style.display === `none` ? `flex` : `none`;
+}
+
+function saveNewMessage() {
+  const titleIn = document.getElementById(`msg-title-in`);
+  const fromIn = document.getElementById(`msg-from-in`);
+  const typeIn = document.getElementById(`msg-type-in`);
+  const bodyIn = document.getElementById(`msg-body-in`);
+  const fb = document.getElementById(`msg-form-feedback`);
+  if (!titleIn || !bodyIn || !fb) return;
+
+  const title = titleIn.value.trim();
+  const body = bodyIn.value.trim();
+  if (!title || !body) {
+    fb.textContent = `Please add both a title and a message.`;
+    fb.classList.add(`is-error`);
+    fb.style.display = `inline-flex`;
+    return;
+  }
+
+  const type = typeIn ? typeIn.value : `envelope`;
+  appState.messages.unshift({
+    id: `msg-` + Date.now(),
+    type: type,
+    title: title,
+    from: (fromIn && fromIn.value.trim()) ? fromIn.value.trim() : `With Love`,
+    body: body,
+    unsealed: type === `note`
+  });
+
+  titleIn.value = ``;
+  if (fromIn) fromIn.value = ``;
+  bodyIn.value = ``;
+  fb.style.display = `none`;
+  fb.classList.remove(`is-error`);
+  toggleAddMessageForm();
+  renderMessages();
+  updateHomeCounters();
+  persistState();
+}
+
+function toggleEnvelope(id) {
+  const msg = appState.messages.find(function(m) { return m.id === id; });
+  if (!msg) return;
+  msg.unsealed = !msg.unsealed;
+  renderMessages();
+  persistState();
+}
+
+function renderMessages() {
+  const disp = document.getElementById(`main-letter-display`);
+  if (disp) disp.textContent = appState.profile.mainLetter || DEFAULT_SITE_CONFIG.profile.mainLetter;
+
+  const grid = document.getElementById(`messages-grid`);
+  if (!grid) return;
+  grid.innerHTML = ``;
+
+  appState.messages.forEach(function(m) {
+    const isEnv = m.type === `envelope`;
+    const isOpen = !isEnv || m.unsealed;
+
+    const card = document.createElement(`article`);
+    card.className = `envelope-card` + (isOpen ? ` is-unsealed` : ``);
+
+    const top = document.createElement(`div`);
+    top.className = `cluster-row`;
+
+    const fromBadge = document.createElement(`span`);
+    fromBadge.className = isEnv ? `badge` : `badge badge-sky`;
+    fromBadge.textContent = m.from;
+
+    top.appendChild(fromBadge);
+
+    if (isEnv) {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = isOpen ? `btn btn-soft btn-sm` : `btn btn-secondary btn-sm`;
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.onclick = function() { toggleEnvelope(m.id); };
+      btn.innerHTML = isOpen
+        ? `<i data-lucide="mail-open" aria-hidden="true"></i><span>Seal Envelope</span>`
+        : `<i data-lucide="mail" aria-hidden="true"></i><span>Unseal Note</span>`;
+      top.appendChild(btn);
+    }
+
+    const h3 = document.createElement(`h3`);
+    h3.className = `card-title`;
+    h3.textContent = m.title;
+
+    const bodyBox = document.createElement(`div`);
+    bodyBox.className = `envelope-body`;
+    const bodyP = document.createElement(`p`);
+    bodyP.className = `prose`;
+    bodyP.style.margin = `0`;
+    bodyP.textContent = m.body;
+    bodyBox.appendChild(bodyP);
+
+    card.appendChild(top);
+    card.appendChild(h3);
+    card.appendChild(bodyBox);
+    grid.appendChild(card);
+  });
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ============================================================================
+   PAGE 4: WORLD EVENTS WHEN YOU WERE BORN
+   ============================================================================ */
+function setBirthYear(year) {
+  const num = Math.min(2020, Math.max(1950, parseInt(year, 10) || 2000));
+  appState.profile.birthYear = num;
+  renderWorldEvents();
+  updateHomeCounters();
+  persistState();
+}
+
+function updateBirthYearFromInput(val) {
+  const parsed = parseInt(val, 10);
+  if (isNaN(parsed) || parsed < 1950 || parsed > 2020) return;
+  appState.profile.birthYear = parsed;
+  renderWorldEvents();
+  updateHomeCounters();
+  persistState();
+}
+
+function toggleAddBirthYearEvent() {
+  const panel = document.getElementById(`add-year-event-panel`);
+  if (!panel) return;
+  panel.style.display = panel.style.display === `none` ? `flex` : `none`;
+}
+
+function saveCustomYearEvent() {
+  const tagIn = document.getElementById(`year-event-tag`);
+  const textIn = document.getElementById(`year-event-text`);
+  const fb = document.getElementById(`year-event-feedback`);
+  if (!textIn || !fb) return;
+
+  const text = textIn.value.trim();
+  if (!text) {
+    fb.textContent = `Please enter a milestone description.`;
+    fb.classList.add(`is-error`);
+    fb.style.display = `inline-flex`;
+    return;
+  }
+
+  const yrKey = String(appState.profile.birthYear);
+  if (!Array.isArray(appState.customYearEvents[yrKey])) {
+    appState.customYearEvents[yrKey] = [];
+  }
+  appState.customYearEvents[yrKey].unshift({
+    tag: (tagIn && tagIn.value.trim()) ? tagIn.value.trim() : `Family Note`,
+    title: `Personal Milestone (${yrKey})`,
+    detail: text
+  });
+
+  if (tagIn) tagIn.value = ``;
+  textIn.value = ``;
+  fb.style.display = `none`;
+  fb.classList.remove(`is-error`);
+  toggleAddBirthYearEvent();
+  renderWorldEvents();
+  persistState();
+}
+
+function renderWorldEvents() {
+  const yr = appState.profile.birthYear || 2000;
+
+  const p4In = document.getElementById(`page4-birth-year-input`);
+  if (p4In && document.activeElement !== p4In) p4In.value = yr;
+  const custIn = document.getElementById(`custom-birth-year`);
+  if (custIn && document.activeElement !== custIn) custIn.value = yr;
+
+  document.querySelectorAll(`[data-year]`).forEach(function(btn) {
+    btn.classList.toggle(`is-selected`, Number(btn.getAttribute(`data-year`)) === yr);
+  });
+
+  const statusBadge = document.getElementById(`birth-year-status-badge`);
+  if (statusBadge) {
+    statusBadge.textContent = yr === 2000 ? `Active Year: 2000 (Editable Placeholder)` : `Selected Birth Year: ${yr}`;
+  }
+
+  const birthDate = new Date(yr, 0, 3);
+  const weekdays = [`Sunday`, `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`];
+  const weekdayEl = document.getElementById(`stat-weekday`);
+  if (weekdayEl) weekdayEl.textContent = weekdays[birthDate.getDay()];
+
+  const fullDateEl = document.getElementById(`stat-fulldate`);
+  if (fullDateEl) fullDateEl.textContent = `January 3, ${yr}`;
+
+  const ageEl = document.getElementById(`stat-turning-age`);
+  if (ageEl) ageEl.textContent = String(Math.max(0, 2027 - yr));
+
+  const refNow = new Date();
+  const daysLived = Math.max(0, Math.floor((refNow.getTime() - birthDate.getTime()) / 86400000));
+  const daysEl = document.getElementById(`stat-days-lived`);
+  if (daysEl) daysEl.textContent = daysLived.toLocaleString(`en-US`);
+
+  const yrHeading = document.getElementById(`birthyear-events-heading`);
+  if (yrHeading) {
+    yrHeading.innerHTML = `The World in <em>${yr}</em>`;
+  }
+
+  const yrGrid = document.getElementById(`birthyear-events-grid`);
+  if (yrGrid) {
+    yrGrid.innerHTML = ``;
+    const customList = appState.customYearEvents[String(yr)] || [];
+    const baseList = BIRTH_YEAR_FACTS[yr] || [
+      {
+        tag: `Editable Year`,
+        title: `Celebrating January 3, ${yr}`,
+        detail: `No preset notes loaded for ${yr} yet—click "Add Personal / Family Fact" above to record what was happening in the world and in Sweta’s family that year!`
+      }
+    ];
+
+    customList.concat(baseList).forEach(function(item) {
+      const card = document.createElement(`article`);
+      card.className = `card`;
+
+      const badge = document.createElement(`span`);
+      badge.className = `badge badge-sky`;
+      badge.style.alignSelf = `flex-start`;
+      badge.textContent = item.tag;
+
+      const h3 = document.createElement(`h3`);
+      h3.className = `card-title`;
+      h3.textContent = item.title;
+
+      const p = document.createElement(`p`);
+      p.className = `prose-muted`;
+      p.style.margin = `0`;
+      p.textContent = item.detail;
+
+      card.appendChild(badge);
+      card.appendChild(h3);
+      card.appendChild(p);
+      yrGrid.appendChild(card);
+    });
+  }
+
+  const jan3List = document.getElementById(`jan3-history-list`);
+  if (jan3List) {
+    jan3List.innerHTML = ``;
+    JAN3_HISTORY_EVENTS.forEach(function(ev) {
+      const row = document.createElement(`article`);
+      row.className = `timeline-item`;
+
+      const pill = document.createElement(`span`);
+      pill.className = `timeline-year-pill`;
+      pill.textContent = ev.year;
+
+      const textBox = document.createElement(`div`);
+      textBox.style.display = `grid`;
+      textBox.style.gap = `var(--space-xs)`;
+
+      const h3 = document.createElement(`h3`);
+      h3.className = `card-title`;
+      h3.textContent = ev.title;
+
+      const p = document.createElement(`p`);
+      p.className = `prose-muted`;
+      p.style.margin = `0`;
+      p.textContent = ev.detail;
+
+      textBox.appendChild(h3);
+      textBox.appendChild(p);
+      row.appendChild(pill);
+      row.appendChild(textBox);
+      jan3List.appendChild(row);
+    });
+  }
+}
+
+/* ============================================================================
+   PAGE 5: BIRTHDAY WISHES & SURPRISE CELEBRATION
+   ============================================================================ */
+function handleCandleKey(event, idx) {
+  if (event.key === `Enter` || event.key === ` `) {
+    event.preventDefault();
+    toggleCandle(idx);
+  }
+}
+
+function toggleCandle(idx) {
+  appState.celebration.candlesOut[idx] = !appState.celebration.candlesOut[idx];
+  renderCelebrationElements();
+  if (appState.celebration.candlesOut.every(Boolean)) {
+    launchConfettiCelebration();
+  }
+  persistState();
+}
+
+function blowOutAllCandles() {
+  appState.celebration.candlesOut = [true, true, true, true, true];
+  renderCelebrationElements();
+  launchConfettiCelebration();
+  persistState();
+}
+
+function relightAllCandles() {
+  appState.celebration.candlesOut = [false, false, false, false, false];
+  renderCelebrationElements();
+  persistState();
+}
+
+function unwrapSurpriseGift() {
+  appState.celebration.surpriseOpened = true;
+  renderCelebrationElements();
+  launchConfettiCelebration();
+  persistState();
+}
+
+function popBalloon(idx) {
+  if (!appState.celebration.balloonsPopped[idx]) {
+    appState.celebration.balloonsPopped[idx] = true;
+    renderCelebrationElements();
+    if (appState.celebration.balloonsPopped.every(Boolean)) {
+      launchConfettiCelebration();
+    }
+    persistState();
+  }
+}
+
+function submitNewWish() {
+  const authIn = document.getElementById(`wish-author-in`);
+  const relIn = document.getElementById(`wish-rel-in`);
+  const tintIn = document.getElementById(`wish-tint-in`);
+  const msgIn = document.getElementById(`wish-msg-in`);
+  const fb = document.getElementById(`wish-form-feedback`);
+  if (!authIn || !msgIn || !fb) return;
+
+  const author = authIn.value.trim();
+  const msg = msgIn.value.trim();
+  if (!author || !msg) {
+    fb.textContent = `Please enter your name and a birthday wish.`;
+    fb.classList.add(`is-error`);
+    fb.style.display = `inline-flex`;
+    return;
+  }
+
+  appState.wishes.unshift({
+    id: `wish-` + Date.now(),
+    author: author,
+    relation: (relIn && relIn.value.trim()) ? relIn.value.trim() : `Friend`,
+    message: msg,
+    tint: tintIn ? tintIn.value : `pink`
+  });
+
+  authIn.value = ``;
+  if (relIn) relIn.value = ``;
+  msgIn.value = ``;
+  fb.textContent = `Your birthday wish is on the wall!`;
+  fb.classList.remove(`is-error`);
+  fb.style.display = `inline-flex`;
+
+  renderWishesWall();
+  updateHomeCounters();
+  launchConfettiCelebration();
+  persistState();
+}
+
+function renderCelebrationElements() {
+  const candlesOut = appState.celebration.candlesOut || [false, false, false, false, false];
+  let outCount = 0;
+  for (let i = 0; i < 5; i++) {
+    const flame = document.getElementById(`flame-` + i);
+    if (flame) flame.classList.toggle(`is-out`, Boolean(candlesOut[i]));
+    if (candlesOut[i]) outCount++;
+  }
+  const cakeStatus = document.getElementById(`cake-status-text`);
+  if (cakeStatus) {
+    if (outCount === 5) {
+      cakeStatus.textContent = `All 5 candles blown out—Happy Birthday, ${appState.profile.birthdayPerson}! May every wish come true.`;
+    } else {
+      cakeStatus.textContent = `${5 - outCount} glowing candle${5 - outCount === 1 ? `` : `s`} remaining—tap to blow out!`;
+    }
+  }
+
+  const sealedBox = document.getElementById(`surprise-sealed-box`);
+  const revealedBox = document.getElementById(`surprise-revealed-box`);
+  if (sealedBox && revealedBox) {
+    if (appState.celebration.surpriseOpened) {
+      sealedBox.style.display = `none`;
+      revealedBox.style.display = `grid`;
+    } else {
+      sealedBox.style.display = `grid`;
+      revealedBox.style.display = `none`;
+    }
+  }
+
+  const bRow = document.getElementById(`balloon-row`);
+  const bPill = document.getElementById(`balloon-count-pill`);
+  const poppedArr = appState.celebration.balloonsPopped || [false, false, false, false, false];
+  const poppedTotal = poppedArr.filter(Boolean).length;
+  if (bPill) bPill.textContent = `${poppedTotal} / 5 Popped`;
+
+  if (bRow) {
+    bRow.innerHTML = ``;
+    const fillTokens = [`var(--primary-container)`, `var(--secondary-container)`, `var(--sky-container)`, `var(--butter-container)`, `var(--peach-container)`];
+    for (let j = 0; j < 5; j++) {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      const isPopped = Boolean(poppedArr[j]);
+      btn.className = `balloon-btn` + (isPopped ? ` is-popped` : ``);
+      btn.onclick = (function(idxCopy) { return function() { popBalloon(idxCopy); }; })(j);
+
+      if (isPopped) {
+        btn.innerHTML = `<i data-lucide="sparkles" aria-hidden="true" style="color: var(--primary);"></i><span>${BALLOON_BLESSINGS[j]}</span>`;
+      } else {
+        btn.innerHTML = `
+          <svg width="44" height="58" viewBox="0 0 44 58" aria-hidden="true">
+            <ellipse cx="22" cy="22" rx="17" ry="20" fill="${fillTokens[j]}" stroke="var(--outline)" stroke-width="2"/>
+            <path d="M22 42 Q19 49 23 56" fill="none" stroke="var(--outline)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Pop Balloon ${j + 1}</span>
+        `;
+      }
+      bRow.appendChild(btn);
+    }
+  }
+
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function renderWishesWall() {
+  const grid = document.getElementById(`wishes-wall-grid`);
+  if (!grid) return;
+  grid.innerHTML = ``;
+
+  const badgeClassMap = {
+    pink: `badge`,
+    lavender: `badge badge-lavender`,
+    sky: `badge badge-sky`,
+    butter: `badge badge-butter`
+  };
+
+  appState.wishes.forEach(function(w) {
+    const card = document.createElement(`article`);
+    card.className = `card`;
+
+    const top = document.createElement(`div`);
+    top.className = `cluster-row`;
+
+    const relBadge = document.createElement(`span`);
+    relBadge.className = badgeClassMap[w.tint] || `badge`;
+    relBadge.textContent = w.relation;
+
+    top.appendChild(relBadge);
+
+    const h3 = document.createElement(`h3`);
+    h3.className = `card-title`;
+    h3.textContent = w.author;
+
+    const p = document.createElement(`p`);
+    p.className = `prose`;
+    p.style.margin = `0`;
+    p.textContent = w.message;
+
+    card.appendChild(top);
+    card.appendChild(h3);
+    card.appendChild(p);
+    grid.appendChild(card);
+  });
+}
+
+/* ============================================================================
+   CONFETTI CANVAS CELEBRATION (GPU-safe & prefers-reduced-motion aware)
+   ============================================================================ */
+let confettiParticles = [];
+let confettiAnimId = null;
+
+function resolveCssVar(varName) {
+  return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+}
+
+function launchConfettiCelebration() {
+  appState.celebration.confettiCount = (appState.celebration.confettiCount || 0) + 1;
+  const badge = document.getElementById(`cheer-counter-badge`);
+  if (badge) badge.textContent = `Celebration Pops: ${appState.celebration.confettiCount}`;
+  persistState();
+
+  if (window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+    return;
+  }
+
+  const canvas = document.getElementById(`confetti-canvas`);
+  if (!canvas) return;
+  const ctx = canvas.getContext(`2d`);
+  if (!ctx) return;
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const palette = [
+    resolveCssVar(`--data-1`),
+    resolveCssVar(`--data-2`),
+    resolveCssVar(`--data-3`),
+    resolveCssVar(`--primary-container`),
+    resolveCssVar(`--butter-container`)
+  ].filter(Boolean);
+
+  for (let i = 0; i < 85; i++) {
+    confettiParticles.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * 140,
+      w: 8 + Math.random() * 7,
+      h: 5 + Math.random() * 6,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: 2.5 + Math.random() * 4.5,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.2,
+      color: palette[i % palette.length],
+      life: 140 + Math.floor(Math.random() * 60)
+    });
+  }
+
+  if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+  function tickConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = confettiParticles.length - 1; i >= 0; i--) {
+      const p = confettiParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.06;
+      p.rot += p.vRot;
+      p.life -= 1;
+
+      if (p.life <= 0 || p.y > canvas.height + 30) {
+        confettiParticles.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.min(1, p.life / 45);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+
+    if (confettiParticles.length > 0) {
+      confettiAnimId = requestAnimationFrame(tickConfetti);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiAnimId = null;
+    }
+  }
+
+  confettiAnimId = requestAnimationFrame(tickConfetti);
+}
+
+/* ============================================================================
+   RENDER ALL & INITIALIZATION
+   ============================================================================ */
+function renderAll() {
+  renderProfileText();
+  updateCountdown();
+  renderMemories();
+  renderJokes();
+  renderPhotos();
+  renderMessages();
+  renderWorldEvents();
+  renderCelebrationElements();
+  renderWishesWall();
+  if (window.lucide) window.lucide.createIcons();
+}
+
+async function initApp() {
+  await loadInitialState();
+
+  const initialHash = (window.location.hash || ``).replace(`#`, ``);
+  const startPage = VALID_PAGES.includes(initialHash) ? initialHash : (appState.activePage || `home`);
+
+  renderAll();
+  navigateTo(startPage, true);
+
+  if (countdownIntervalId) clearInterval(countdownIntervalId);
+  countdownIntervalId = setInterval(updateCountdown, 1000);
+
+  window.addEventListener(`hashchange`, handleHashChange);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>
