@@ -1016,8 +1016,8 @@ button, input, select, textarea { font-family: inherit; }
         <input id="custom-name-input" class="input-pill" type="text" value="Sweta Kumari" oninput="updateCustomProfile()">
       </div>
       <div class="field-group">
-        <label class="field-label" for="custom-birth-year">Birth Year (Editable Placeholder)</label>
-        <input id="custom-birth-year" class="input-pill" type="number" min="1950" max="2020" value="2000" oninput="updateBirthYearFromInput(this.value)">
+        <label class="field-label" for="custom-birth-year">Birth Year (2000–2027)</label>
+        <input id="custom-birth-year" class="input-pill" type="number" min="2000" max="2027" value="2000" oninput="updateBirthYearFromInput(this.value)">
       </div>
       <div class="field-group">
         <label class="field-label" for="custom-voucher-input">Surprise Voucher Reward</label>
@@ -1489,20 +1489,40 @@ button, input, select, textarea { font-family: inherit; }
 
       <div class="form-row">
         <div class="field-group">
-          <label class="field-label" for="page4-birth-year-input">Birth Year (1950–2020)</label>
-          <input id="page4-birth-year-input" class="input-pill" type="number" min="1950" max="2020" value="2000" oninput="updateBirthYearFromInput(this.value)">
+          <label class="field-label" for="page4-birth-year-input">Birth Year (2000–2027)</label>
+          <input id="page4-birth-year-input" class="input-pill" type="number" min="2000" max="2027" value="2000" oninput="updateBirthYearFromInput(this.value)">
         </div>
         <div class="field-group" style="grid-column: span 2;">
           <span class="field-label">Quick Year Presets</span>
           <div class="filter-strip" id="birth-year-presets">
-            <button type="button" class="filter-chip" data-year="1997" onclick="setBirthYear(1997)">1997</button>
-            <button type="button" class="filter-chip" data-year="1998" onclick="setBirthYear(1998)">1998</button>
-            <button type="button" class="filter-chip" data-year="1999" onclick="setBirthYear(1999)">1999</button>
             <button type="button" class="filter-chip is-selected" data-year="2000" onclick="setBirthYear(2000)">2000</button>
             <button type="button" class="filter-chip" data-year="2001" onclick="setBirthYear(2001)">2001</button>
             <button type="button" class="filter-chip" data-year="2002" onclick="setBirthYear(2002)">2002</button>
             <button type="button" class="filter-chip" data-year="2003" onclick="setBirthYear(2003)">2003</button>
             <button type="button" class="filter-chip" data-year="2004" onclick="setBirthYear(2004)">2004</button>
+            <button type="button" class="filter-chip" data-year="2005" onclick="setBirthYear(2005)">2005</button>
+            <button type="button" class="filter-chip" data-year="2006" onclick="setBirthYear(2006)">2006</button>
+            <button type="button" class="filter-chip" data-year="2007" onclick="setBirthYear(2007)">2007</button>
+            <button type="button" class="filter-chip" data-year="2008" onclick="setBirthYear(2008)">2008</button>
+            <button type="button" class="filter-chip" data-year="2009" onclick="setBirthYear(2009)">2009</button>
+            <button type="button" class="filter-chip" data-year="2010" onclick="setBirthYear(2010)">2010</button>
+            <button type="button" class="filter-chip" data-year="2011" onclick="setBirthYear(2011)">2011</button>
+            <button type="button" class="filter-chip" data-year="2012" onclick="setBirthYear(2012)">2012</button>
+            <button type="button" class="filter-chip" data-year="2013" onclick="setBirthYear(2013)">2013</button>
+            <button type="button" class="filter-chip" data-year="2014" onclick="setBirthYear(2014)">2014</button>
+            <button type="button" class="filter-chip" data-year="2015" onclick="setBirthYear(2015)">2015</button>
+            <button type="button" class="filter-chip" data-year="2016" onclick="setBirthYear(2016)">2016</button>
+            <button type="button" class="filter-chip" data-year="2017" onclick="setBirthYear(2017)">2017</button>
+            <button type="button" class="filter-chip" data-year="2018" onclick="setBirthYear(2018)">2018</button>
+            <button type="button" class="filter-chip" data-year="2019" onclick="setBirthYear(2019)">2019</button>
+            <button type="button" class="filter-chip" data-year="2020" onclick="setBirthYear(2020)">2020</button>
+            <button type="button" class="filter-chip" data-year="2021" onclick="setBirthYear(2021)">2021</button>
+            <button type="button" class="filter-chip" data-year="2022" onclick="setBirthYear(2022)">2022</button>
+            <button type="button" class="filter-chip" data-year="2023" onclick="setBirthYear(2023)">2023</button>
+            <button type="button" class="filter-chip" data-year="2024" onclick="setBirthYear(2024)">2024</button>
+            <button type="button" class="filter-chip" data-year="2025" onclick="setBirthYear(2025)">2025</button>
+            <button type="button" class="filter-chip" data-year="2026" onclick="setBirthYear(2026)">2026</button>
+            <button type="button" class="filter-chip" data-year="2027" onclick="setBirthYear(2027)">2027</button>
           </div>
         </div>
       </div>
@@ -2910,7 +2930,7 @@ function renderMessages() {
    PAGE 4: WORLD EVENTS WHEN YOU WERE BORN
    ============================================================================ */
 function setBirthYear(year) {
-  const num = Math.min(2020, Math.max(1950, parseInt(year, 10) || 2000));
+  const num = Math.min(2027, Math.max(2000, parseInt(year, 10) || 2000));
   appState.profile.birthYear = num;
   renderWorldEvents();
   updateHomeCounters();
@@ -2919,7 +2939,7 @@ function setBirthYear(year) {
 
 function updateBirthYearFromInput(val) {
   const parsed = parseInt(val, 10);
-  if (isNaN(parsed) || parsed < 1950 || parsed > 2020) return;
+  if (isNaN(parsed) || parsed < 2000 || parsed > 2027) return;
   appState.profile.birthYear = parsed;
   renderWorldEvents();
   updateHomeCounters();
